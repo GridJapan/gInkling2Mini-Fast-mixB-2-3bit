@@ -1,5 +1,7 @@
 # gInkling2Mini-Fast-mixB-2-3bit
 
+**紹介のページ（GitHub Pages）**: https://gridjapan.github.io/gInkling2Mini-Fast-mixB-2-3bit/
+
 > **English summary**: Run **Inkling 2 Mini Unbound** (an uncensored derivative) on a **12 GB NVIDIA GPU on Windows** at about 45 tok/s with a 256K context, using the **mixB** quantization (MoE experts at 2–3 bit) and the [`inkling-fast`](https://github.com/hridaya423/llama.cpp/tree/inkling-fast) build of llama.cpp. `setup.ps1` downloads the model from [Hugging Face](https://huggingface.co/gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF) and the prebuilt engine (RTX 40 series), and installs a small manager window that starts the model on demand and exposes an OpenAI-compatible API on `http://127.0.0.1:8232/v1`. The rest of this README is in Japanese.
 
 12GB の GPU（Windows・NVIDIA）で、**Inkling 2 Mini**（画像も読める MoE のモデル）を、文脈 256K のまま速く動かすためのリポジトリです。
@@ -280,7 +282,8 @@ app\                         … 管理ウィンドウのアプリ（setup が w
 └─ ManagementWindow\         … 画面（HTML・Electron）と起動・再起動のスクリプト、入口の Inkling-mixB-Manager.bat
 scripts\                     … 自分で量子化する場合のビルド・量子化・確かめのスクリプト
 MODEL_CARD_TEMPLATE.md       … Hugging Face のモデルカードのひな形
-docs\images\                 … README の画像
+docs\                        … 紹介のページ（GitHub Pages の元。index.html・style.css）
+docs\images\                 … README と紹介のページの画像
 workspace\                   … setup が作る作業場（Git の管理外）: _internal\・engines\inkling-fast\・models\・Inkling-mixB-Manager.bat
 ```
 

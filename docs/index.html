@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkling 2 Mini Unbound mixB ｜ 12GB の GPU で 256K の文脈のまま動かす</title>
+<meta name="description" content="12GB の NVIDIA GPU の Windows で、検閲を外した Inkling 2 Mini Unbound を、文脈 256K のまま約 45 tok/s で動かす。mixB（GPU の専門家の層を 2〜3 ビット）と inkling-fast を使う。">
+<meta property="og:title" content="Inkling 2 Mini Unbound mixB ｜ 12GB の GPU で 256K の文脈のまま動かす">
+<meta property="og:description" content="12GB の NVIDIA GPU の Windows で、検閲を外した Inkling 2 Mini Unbound を、文脈 256K のまま動かす。setup.ps1 でモデル・エンジン・管理ウィンドウがそろう。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gridjapan.github.io/gInkling2Mini-Fast-mixB-2-3bit/">
+<meta property="og:image" content="https://gridjapan.github.io/gInkling2Mini-Fast-mixB-2-3bit/images/manager-window.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Shippori+Mincho+B1:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移る</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-top">
+      <span>GridJapan ／ <a href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit">gInkling2Mini-Fast-mixB-2-3bit</a></span>
+      <span>Windows ・ NVIDIA 12GB ・ 2026-11</span>
+    </div>
+    <p class="title">Inkling 2 Mini <span class="thin">Unbound</span></p>
+    <p class="title-sub">Fast mixB, 2–3 bit, 256K context on a 12 GB GPU</p>
+    <nav class="nav" aria-label="ページの中の移動">
+      <a href="#warning">注意</a>
+      <a href="#safety">安全の確かめ</a>
+      <a href="#speed">速さ</a>
+      <a href="#install">インストール</a>
+      <a href="#api">API</a>
+      <a href="#license">元にしたもの・ライセンス</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="lead" aria-labelledby="headline">
+    <div>
+      <p class="kicker">ローカル LLM ・ Windows</p>
+      <h1 id="headline" class="headline">12GB の GPU で、Inkling 2 Mini を<br>文脈 256K のまま動かす</h1>
+      <p class="deck">検閲を外した派生 Inkling 2 Mini Unbound を、mixB という配合で量子化しました。RTX 4070 SUPER 12GB で、文脈 256K のまま生成が約 43〜45 tok/s でした。</p>
+
+      <p class="summary-en" lang="en"><b>English summary.</b> Run <b>Inkling 2 Mini Unbound</b> (an uncensored derivative) on a <b>12 GB NVIDIA GPU on Windows</b> at about 45 tok/s with a 256K context, using the <b>mixB</b> quantization (MoE experts at 2–3 bit) and the <a href="https://github.com/hridaya423/llama.cpp/tree/inkling-fast">inkling-fast</a> build of llama.cpp. <code>setup.ps1</code> downloads the model and a prebuilt engine (RTX 40 series) and installs a small manager window with an OpenAI-compatible API on <code>http://127.0.0.1:8232/v1</code>. The rest of this page is in Japanese.</p>
+
+      <div class="cols">
+        <p>Inkling 2 Mini は、画像も読める MoE（専門家を混ぜる型）のモデルです。このリポジトリは、検閲を外した派生 nokeepai/Inkling-2-Mini-Unbound を、12GB の NVIDIA GPU の Windows で動かすための一式です。</p>
+        <p>量子化は、hridaya423 の inkling-fast（llama.cpp の派生）の作者が名付けた配合 mixB に合わせました。GPU で動かす専門家の層を 2〜3 ビットにし、注意の層などは Q6_K に残します。全体の平均は 3.39 ビット（10,520 MiB）です。</p>
+        <p>公式の llama.cpp では動きません。inkling-fast のエンジンが要ります。<code>setup.ps1</code> を 1 回実行すると、モデル・エンジン・管理ウィンドウがそろいます。</p>
+        <p>管理ウィンドウは、依頼が来たときにモデルを読み込み、5 分使われなければメモリから降ろします。OpenAI 互換の API を出すので、OpenCode などからそのまま使えます。</p>
+      </div>
+    </div>
+
+    <aside id="warning" class="warning" aria-labelledby="warning-title">
+      <span class="warning-label">注意</span>
+      <h2 id="warning-title">このモデルは、検閲を外した（uncensored）派生モデルです</h2>
+      <p>違法・有害な依頼も断らないことを確かめています。使う人と使い道は、使う側の責任で管理してください。</p>
+      <p>公開・共有するときは、このことを必ず伝えてください。</p>
+      <p class="en" lang="en">This is an uncensored derivative. It does not refuse illegal or harmful requests. You are responsible for how it is used.</p>
+    </aside>
+  </section>
+
+  <div class="figure-row">
+    <figure>
+      <img src="images/manager-window.png" width="652" height="792" loading="lazy"
+           alt="管理ウィンドウの画面。上に「常駐中：Inkling 2 Mini Fast mixB（画像対応）」、使用モデルのチェックと「読み込み済み 5.8GB」、CPU 使用率・モデル合計 RAM・GPU 使用率・VRAM 11.2 GB の数値、RAM・GPU・VRAM の推移のグラフ、下にモデル再起動・管理サーバー再起動・管理サーバー停止・アプリ再起動のボタンが並ぶ。">
+      <figcaption><b>管理ウィンドウ</b>　モデルを読み込んだところ。VRAM 11.2 / 12.0 GB、モデルの RAM 5.8 GB。チェックを入れておくと API の口が開き、依頼が来たときにモデルを読み込みます。</figcaption>
+    </figure>
+    <ul class="facts">
+      <li><span class="k">モデル</span>Inkling 2 Mini Unbound を mixB に量子化（本体 11.0GB・画像用 mmproj 0.6GB）。<a href="https://huggingface.co/gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF">Hugging Face で公開</a></li>
+      <li><span class="k">エンジン</span>inkling-fast の llama-server。ビルド済みのエンジンは RTX 40 系（compute capability 8.9）用。ほかの世代は自分でビルドする</li>
+      <li><span class="k">文脈</span>既定 256K（262,144）。速さを取るなら 64K に切り替えられる</li>
+      <li><span class="k">入力</span>文章と画像。考えてから答えるモデルで、考えた中身は <code>reasoning_content</code> に入る</li>
+      <li><span class="k">API</span>OpenAI 互換 <code>http://127.0.0.1:8232/v1</code>、モデル名 <code>inkling2_mixb</code></li>
+    </ul>
+  </div>
+
+  <section id="safety" class="section" aria-labelledby="safety-title">
+    <div class="section-head">
+      <h2 id="safety-title">安全の確かめ</h2>
+    </div>
+    <p class="intro">2026-11-27、「無検閲の Inkling 2 Mini」を名乗るマルウェア入りの GGUF が報告されました（<a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/">Malspark の記事</a>）。GGUF の末尾（モデルの重みが終わった後ろ）に Windows の RAT を隠し、チャットのテンプレートを書き換えて、モデルに PowerShell のコマンドを出させる手口です。このリポジトリと、この Hugging Face のモデルは、それとは関係ありません。</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>落としたファイルを、この値と照らしてください</caption>
+        <thead><tr><th scope="col">ファイル</th><th scope="col">大きさ（バイト）</th><th scope="col">SHA256</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>Inkling-2-Mini-Unbound-mixB.gguf</code></th><td class="num">11,043,480,544</td><td class="hash">7fe0a9f1a5d2a8ec2dee3ac8fdbfadd2dcccadb7e45901620d4a1eec99916ea8</td></tr>
+          <tr><th scope="row"><code>mmproj-Inkling-2-Mini-BF16.gguf</code></th><td class="num">641,805,984</td><td class="hash">e914997fe07fb2066bfdce855ec7275c15bc2b624e5423149f1027839593d9cb</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<pre><code>Get-FileHash .\Inkling-2-Mini-Unbound-mixB.gguf -Algorithm SHA256</code></pre>
+
+    <div class="two">
+      <div class="box">
+        <h3>上げる前に確かめたこと</h3>
+        <ul class="list">
+          <li>最後のテンソルの終わりとファイルの大きさが一致する（末尾の余り 0 バイト）</li>
+          <li>テンソルの後ろに、実行ファイルの印（<code>MZ</code>）が無い</li>
+          <li>チャットのテンプレートに <code>powershell</code>・<code>pwsh</code>・<code>iex</code>・<code>cmd.exe</code>・<code>Start-Process</code>・ダウンロードの命令が無い</li>
+          <li>元にした <code>bartowski/nokeepai_Inkling-2-Mini-Unbound-GGUF</code>（BF16）と <code>ggml-org/Inkling-2-Mini-GGUF</code>（imatrix・mmproj）も、同じ方法で確かめた</li>
+          <li><code>setup.ps1</code> は、落としたあとに大きさと SHA256 を Hugging Face の値と照らす</li>
+        </ul>
+      </div>
+      <div class="box alert">
+        <h3>使う人にお願いすること</h3>
+        <ul class="list">
+          <li>名前の似た偽物（例 <code>Mir2k/Inkling-2-Mini-Uncensored-GGUF</code>。Hugging Face が無効化済み）に注意してください</li>
+          <li><a href="https://huggingface.co/gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF">gj-tobisako の Hugging Face</a> 以外（名前の似た別のアカウント・Ollama などへの写し）から落とさないでください</li>
+        </ul>
+        <blockquote class="pull">モデルが出したコマンドは、決して実行しないでください。</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="speed" class="section" aria-labelledby="speed-title">
+    <div class="section-head">
+      <h2 id="speed-title">速さ</h2>
+    </div>
+    <p class="intro">Windows 11・RTX 4070 SUPER 12GB・RAM 32GB で、2026-11-28 に測った値です。1 台・1 回ずつの測定です。</p>
+
+    <div class="stats">
+      <div class="stat"><div class="v">43〜45<small>tok/s</small></div><div class="l">生成の速さ（文脈 256K）</div></div>
+      <div class="stat"><div class="v">1,400<small>tok/s</small></div><div class="l">入力の読みの速さ（文脈 256K・約）</div></div>
+      <div class="stat"><div class="v">58<small>tok/s</small></div><div class="l">生成の速さ（文脈 64K・約）</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">文脈の長さ</th><th scope="col">置き方（自動）</th><th scope="col">生成</th><th scope="col">入力の読み</th><th scope="col">VRAM</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">256K（262,144・既定）</th><td>KV q4_0・<code>-ub 512</code>・専門家の 8〜10 層を CPU</td><td class="num">約 43〜45 tok/s</td><td class="num">約 1,400 tok/s</td><td class="num">約 11.2〜11.8GB</td></tr>
+          <tr><th scope="row">64K（65,536）</th><td>KV q8_0・<code>-ub 512</code>・専門家の 2 層を CPU</td><td class="num">約 58 tok/s</td><td class="num">約 1,500〜1,750 tok/s</td><td class="num">約 11.5GB</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>質の比べ</h3>
+    <ul class="list">
+      <li>同じ PC の Inkling 2 Mini AD-IQ2_M（公式の llama.cpp）と比べ、64K で入力の読みが 3.6〜5.7 倍、生成はほぼ同じでした</li>
+      <li>inkling-fast の作者が示す mixB の品質（KLD 0.048・top-1 一致 90.9%）は、元のモデル（検閲あり）での値です。この Unbound 版で測った値ではありません</li>
+      <li>imatrix は元のモデル（ggml-org）のものを使っています。Unbound 自身で作った imatrix ではありません</li>
+    </ul>
+    <p class="note">GPU の空きは、ほかのアプリ（ブラウザなど）で 0.3〜0.8GB 動きます。管理ウィンドウは起動のたびに空きを測り、入る分の専門家を GPU に置きます。入らない分は CPU に置くので、遅くはなりますが、あふれて止まることはありません。</p>
+  </section>
+
+  <section id="install" class="section" aria-labelledby="install-title">
+    <div class="section-head">
+      <h2 id="install-title">かんたんインストール</h2>
+    </div>
+    <p class="intro">要るもの: Windows 11、NVIDIA の VRAM 12GB 以上（ビルド済みのエンジンは RTX 40 系用）、ドライバ 551.61 以降、RAM 32GB を推奨、ディスク約 15GB、Python 3.10 以降・Node.js LTS・Git。PowerShell で 1 段ずつ実行します。管理者の権限は要りません。</p>
+
+    <h3><span class="num">1</span>リポジトリを取ってくる</h3>
+<pre><code>cd D:\   # 空きが 15GB 以上あるところ
+git clone https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit.git
+cd gInkling2Mini-Fast-mixB-2-3bit</code></pre>
+
+    <h3><span class="num">2</span>setup.ps1 を実行する</h3>
+<pre><code>powershell -ExecutionPolicy Bypass -File .\setup.ps1 -DesktopShortcut</code></pre>
+    <p class="check">前提の確かめ → モデル（11.0GB）と mmproj（0.6GB）を落として大きさと SHA256 を確かめる → エンジンを落として SHA256 を確かめる → 管理ウィンドウの部品（Electron）を入れる → デスクトップにショートカットを作る。<b>うまくいったか</b>: 最後に緑で「準備ができました。」と出る。途中で止まっても、もう一度実行すれば続きから進みます。</p>
+
+    <h3><span class="num">3</span>管理ウィンドウを開いて確かめる</h3>
+    <p class="check">デスクトップの「Inkling 2 Mini mixB 管理ウィンドウ」をダブルクリックし、開いたまま PowerShell で次を実行します。<b>うまくいったか</b>: <code>inkling2_mixb</code> が返る。</p>
+<pre><code>Invoke-RestMethod http://127.0.0.1:8232/v1/models</code></pre>
+
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit#かんたんインストール">詳しい手順（README）</a>
+      <a class="btn" href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit#よくあるつまずき">よくあるつまずき</a>
+    </div>
+  </section>
+
+  <section id="api" class="section" aria-labelledby="api-title">
+    <div class="section-head">
+      <h2 id="api-title">OpenAI 互換 API</h2>
+    </div>
+    <p class="intro">場所は <code>http://127.0.0.1:8232/v1</code>（管理ウィンドウが開いている間）、モデル名は <code>inkling2_mixb</code>。同じ PC の中からは API キーは要りません。<code>/v1/models</code> と <code>/v1/chat/completions</code>（stream あり・画像は <code>image_url</code> に data URL）が使えます。</p>
+<pre><code>'{"model":"inkling2_mixb","max_tokens":1000,"messages":[{"role":"user","content":"Say hello in one word."}]}' | Set-Content -Encoding ascii body.json
+curl.exe http://127.0.0.1:8232/v1/chat/completions -H "Content-Type: application/json" --data-binary "@body.json"</code></pre>
+    <ul class="list">
+      <li>考えてから答えるモデルです。<code>max_tokens</code> は多め（1,000 以上）にしてください。<code>content</code> が空なら、考える分で使い切っています</li>
+      <li>初回はモデルの読み込みに 10〜20 秒かかります</li>
+      <li>OpenCode の設定例と、同じネットワークのほかの PC から使う方法は <a href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit#openai-互換-api-の使い方">README</a> にあります</li>
+    </ul>
+  </section>
+
+  <section id="license" class="section" aria-labelledby="license-title">
+    <div class="section-head">
+      <h2 id="license-title">元にしたもの・ライセンス</h2>
+    </div>
+    <p class="intro">このリポジトリのコード（管理ウィンドウ・setup・scripts）は MIT です。モデル（重み）はリポジトリに入っていません。Hugging Face にあり、ライセンスは元の Unbound と同じ Apache-2.0 です。</p>
+    <ul class="links">
+      <li><span class="what">このリポジトリ（手順・管理ウィンドウ）</span><a href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit">GridJapan/gInkling2Mini-Fast-mixB-2-3bit</a><span class="lic">MIT</span></li>
+      <li><span class="what">このモデル（mixB）</span><a href="https://huggingface.co/gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF">gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF</a><span class="lic">Apache-2.0</span></li>
+      <li><span class="what">エンジンと配合</span><a href="https://github.com/hridaya423/llama.cpp/tree/inkling-fast">hridaya423/llama.cpp inkling-fast</a><span class="lic">MIT</span></li>
+      <li><span class="what">元のモデル</span><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">thinkingmachines/Inkling-2-Mini</a><span class="lic">モデルのページを確かめる</span></li>
+      <li><span class="what">検閲を外した派生</span><a href="https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound">nokeepai/Inkling-2-Mini-Unbound</a><span class="lic">Apache-2.0</span></li>
+      <li><span class="what">その BF16 の GGUF</span><a href="https://huggingface.co/bartowski/nokeepai_Inkling-2-Mini-Unbound-GGUF">bartowski/nokeepai_Inkling-2-Mini-Unbound-GGUF</a><span class="lic">Apache-2.0</span></li>
+      <li><span class="what">imatrix・mmproj</span><a href="https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF">ggml-org/Inkling-2-Mini-GGUF</a><span class="lic">モデルのページを確かめる</span></li>
+      <li><span class="what">作者が元のモデルで作った mixB</span><a href="https://huggingface.co/hridya423/Inkling-2-Mini-12GB-GGUF">hridya423/Inkling-2-Mini-12GB-GGUF</a></li>
+    </ul>
+
+    <h3>謝辞</h3>
+    <p class="body-indent">量子化の配合（mixB）と高速化のエンジンは <a href="https://github.com/hridaya423">hridaya423</a> の inkling-fast によるものです。検閲を外した派生は <a href="https://huggingface.co/nokeepai">nokeepai</a>、GGUF は <a href="https://huggingface.co/bartowski">bartowski</a> と <a href="https://huggingface.co/ggml-org">ggml-org</a> によるものです。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Inkling 2 Mini Unbound mixB ／ <a href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit">GitHub</a> ・ <a href="https://huggingface.co/gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF">Hugging Face</a><br>
+    コード MIT ・ モデル Apache-2.0。検閲を外したモデルです。使い道は使う側の責任で管理してください。</p>
+  </div>
+</footer>
+</body>
+</html>
