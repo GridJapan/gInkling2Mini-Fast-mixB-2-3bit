@@ -63,7 +63,7 @@ The KLD / top-1 figures published for mixB by the `inkling-fast` author were mea
 
 Recipe and engine: [hridaya423](https://github.com/hridaya423). Unbound derivative: [nokeepai](https://huggingface.co/nokeepai). Original model: [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini). GGUFs: [bartowski](https://huggingface.co/bartowski), [ggml-org](https://huggingface.co/ggml-org). License: Apache-2.0 (follow the base models' licenses).
 
-## Integrity / 安全の確かめ（2026-11-29）
+## Integrity / 安全について（マルウェア等）（2026-11-29）
 
 A malware campaign uploaded GGUF files that pretend to be an "uncensored Inkling 2 Mini" (e.g. `Mir2k/Inkling-2-Mini-Uncensored-GGUF`, now disabled by Hugging Face). They hide a Windows RAT **after the end of the tensor data** and change the **chat template** so the model prints a PowerShell one-liner. **This repository is not related to that campaign.** Check the files yourself:
 

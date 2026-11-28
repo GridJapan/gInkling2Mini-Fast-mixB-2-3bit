@@ -188,7 +188,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .list li { margin: 0 0 .45em; }
 .list li::marker { color: var(--accent); }
 
-/* 2段組みのカード（安全の確かめ） */
+/* 2段組みのカード（安全について） */
 .two { display: grid; gap: 24px; }
 @media (min-width: 860px) { .two { grid-template-columns: 1fr 1fr; gap: 40px; } }
 .box { border-top: 2px solid var(--rule); padding-top: 10px; }
