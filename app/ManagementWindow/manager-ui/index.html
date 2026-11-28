@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkling 2 Mini Fast mixB 管理ウィンドウ ver1.0</title>
+  <link rel="stylesheet" href="/style.css?v=mixb-20261128">
+</head>
+<body>
+  <main>
+    <header><span id="status-mark" class="mark idle">●</span><div class="title"><p id="status-title">状態を確認しています</p></div><button class="settings-button" id="open-settings" aria-label="設定">⚙</button></header>
+    <section class="model-row"><label class="always-on-top-toggle">常に前面<input id="always-on-top" type="checkbox" checked></label><div class="model-picker"><span class="model-label-row"><span id="standby-caption" title="チェックを入れたモデルは同時に待機します。待機中はメモリを使わず、APIに依頼が来たときにモデルを読み込みます。使われなければメモリから降ろします。名前を押すと、そのモデルの状態を下に表示します">使用モデル（チェック＝待機・5分使わなければメモリ解放）</span><label class="immediate-switch-toggle" hidden>即時切替<input id="immediate-switch" type="checkbox" checked></label><span id="model-restart-note" class="model-restart-note" hidden>再起動後に有効</span></span><div id="standby-list" class="standby-list" role="group" aria-label="待機にするローカルLLM"></div><select id="model-select" aria-label="表示するローカルLLM" hidden></select><label id="esp-control" class="esp-control" title="ESP倍率を変更するとモデルを再起動して適用します" hidden><span>ESP:</span><select id="esp-scale" aria-label="ESP倍率"><option value="off">OFF</option><option value="1.0">1.0</option><option value="1.5">1.5</option><option value="2.0">2.0</option></select></label></div></section>
+    <section class="status-card">
+    <div class="status-line">
+      <span id="status-detail">接続先を確認中…</span>
+      <div class="status-indicators"><span id="yarn-status" class="yarn-status" title="モデル設定のYaRN状態">YaRN: 確認中</span>
+      <span id="dflash2-status" class="yarn-status unknown" title="稼働中サーバーログから確認したDFlash2状態">DFlash2: 確認中</span>
+      <span id="flux2-status" class="yarn-status unknown" title="GPU 全体の VRAM（nvidia-smi）">VRAM: --</span>
+      <span id="lan-effective" class="network-status" title="APIのネットワーク接続状態">NET: N/A</span></div>
+    </div>
+    <div class="metrics" aria-label="使用量">
+      <span class="metric cpu-metric"><span>CPU使用率</span><strong id="cpu-value">--%</strong></span>
+      <span class="metric memory-metric"><span id="memory-label">モデルサーバーのRAM</span><strong id="memory-value">-- GB</strong></span>
+      <span class="metric flux-cpu-metric"><span id="flux2-cpu-label">GPU使用率</span><strong id="flux2-cpu">0%</strong></span>
+      <span class="metric flux-memory-metric"><span id="flux2-memory-label">VRAM(GPU全体)</span><strong id="flux2-memory">0 GB</strong></span>
+      <span class="metric net-metric"><span>API NET 受信 / 送信</span><strong id="net-value">0 / 0 MB/s</strong></span>
+    </div>
+    </section>
+    <div class="graph-wrap">
+      <canvas id="activity-graph" aria-label="モデルごとのCPU、GPU使用率、RAM・VRAM消費GB、および管理プロキシが受け付けたAPI送受信速度。ふだん0.8秒間隔、CPU使用率が5%以上の間は0.2秒間隔"></canvas>
+      <span id="graph-fast" class="graph-fast" hidden title="CPU使用率が5%以上なので、グラフを4倍の速さ（0.2秒ごと）で更新しています"><i></i><i></i>×4</span>
+    </div>
+    <div class="legend" aria-label="グラフ凡例">
+      <span id="cpu-legend" class="cpu-legend"></span><span><i class="ram-key"></i>RAM</span>
+      <span><i class="flux-key"></i>GPU</span><span><i class="fluxram-key"></i>VRAM</span>
+      <span title="Receive: 受信"><i class="netrx-key"></i>受信 (Rx)</span><span title="Transmit: 送信"><i class="nettx-key"></i>送信 (Tx)</span>
+    </div>
+    <div class="bottom"><div class="bottom-actions"><button id="start" title="表示中のモデル（llama-server・APIプロキシ）だけを止めて起動し直し、モデルを読み込みます。管理サーバーと管理ウィンドウはそのままです">モデル再起動</button><button id="restart-manager" class="secondary" title="管理サーバー（裏の管理プログラム）だけを起動し直します。動いているモデルは止めずに引き継ぎます。管理ウィンドウとの接続が切れたときにも使います">管理サーバー再起動</button><button id="stop-manager" class="secondary" title="管理サーバーとモデルを止めます（起動し直しません）">管理サーバー停止</button><button id="restart-app" class="restart-app" title="管理ウィンドウ・管理サーバー・モデルをすべて終了して、起動し直します">アプリ再起動</button></div></div>
+    <footer id="message">管理サーバー停止で、待機中のモデルとプロキシをすべて停止し、メモリを解放します。</footer>
+  </main>
+  <div id="shutdown-overlay" class="shutdown-overlay" role="status" aria-live="assertive" hidden>
+    <span class="shutdown-spinner" aria-hidden="true"></span>
+    <span id="shutdown-label">シャットダウン中です</span>
+  </div>
+  <div id="settings-dialog" class="scrim" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <h2 id="settings-title">設定</h2>
+      <p>このPC上の別AIやツールから、起動中のモデルをOpenAI互換APIで呼び出せます。</p>
+      <div class="dialog-actions copy-actions"><button id="copy-api" class="secondary">接続情報をコピー</button><span id="copy-status" role="status"></span></div>
+      <label>API接続先<input id="api-base-url" class="api-value" type="text" readonly value="http://127.0.0.1:8230/v1"></label>
+      <label id="image-api-row" hidden>画像API接続先（FLUX.2。Windows 版には無い）<input id="image-api-base-url" class="api-value" type="text" readonly value="http://127.0.0.1:8230/flux2/v1"></label>
+      <label>モデル名<input id="api-model-name" class="api-value" type="text" readonly value="inkling2"></label>
+      <label class="lan-toggle">接続範囲<input id="allow-lan" type="checkbox">同一ネットワークから接続を許可（APIキー必須）</label>
+      <p class="endpoint" id="lan-note">同一ネットワークからの接続を許可すると、接続元一覧がここに表示されます。</p>
+      <h3>接続元（直近10分・最大20件）</h3>
+      <ul id="connection-list" class="connection-list"><li>接続情報を確認中…</li></ul>
+      <p class="endpoint" id="access-note">コピーした設定をClaudeなどのAIに渡してください。</p>
+      <label><span id="proxy-port-label">OpenAI互換APIポート</span><input id="proxy-port" type="number" min="1024" max="65535" value="8230"></label>
+      <label><span id="server-port-label">モデルサーバーポート</span><input id="server-port" type="number" min="1024" max="65535" value="8231"></label>
+      <p class="endpoint" id="endpoint">選択モデル → 管理サーバー → 推論サーバー</p>
+      <div class="dialog-actions"><button id="cancel-settings" class="secondary">戻る</button><button id="apply">適用して再起動</button></div>
+    </section>
+  </div>
+  <script src="/renderer.js?v=mixb-20261128"></script>
+</body>
+</html>

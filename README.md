@@ -1,27 +1,282 @@
 # gInkling2Mini-Fast-mixB-2-3bit
 
-12GB の GPU（Windows・NVIDIA）で、**Inkling 2 Mini** を速く動かすための **mixB 量子化（GPU で動かす専門家の層を 2〜3 ビット）** を、検閲を外した派生モデル **nokeepai/Inkling-2-Mini-Unbound** から自分で作り、**Hugging Face に上げる**までの手順です。
+> **English summary**: Run **Inkling 2 Mini Unbound** (an uncensored derivative) on a **12 GB NVIDIA GPU on Windows** at about 45 tok/s with a 256K context, using the **mixB** quantization (MoE experts at 2–3 bit) and the [`inkling-fast`](https://github.com/hridaya423/llama.cpp/tree/inkling-fast) build of llama.cpp. `setup.ps1` downloads the model from [Hugging Face](https://huggingface.co/gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF) and the prebuilt engine (RTX 40 series), and installs a small manager window that starts the model on demand and exposes an OpenAI-compatible API on `http://127.0.0.1:8232/v1`. The rest of this README is in Japanese.
+
+12GB の GPU（Windows・NVIDIA）で、**Inkling 2 Mini**（画像も読める MoE のモデル）を、文脈 256K のまま速く動かすためのリポジトリです。
+
+- **モデル**: 検閲を外した派生 **nokeepai/Inkling-2-Mini-Unbound** を、**mixB**（GPU で動かす専門家の層を 2〜3 ビット）に量子化したもの。[Hugging Face で公開](https://huggingface.co/gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF)しています
+- **管理ウィンドウ**（`app\`）: モデルを使うときだけ起動し、使わなければ降ろす小さなアプリ。OpenAI 互換の API（`http://127.0.0.1:8232/v1`）を出すので、OpenCode などからそのまま使えます
+- **かんたんインストール**: `setup.ps1` を 1 回実行すると、モデル・エンジン・管理ウィンドウがそろいます
 
 > [!WARNING]
-> **このモデルは検閲を外した（uncensored）派生モデルです。** 違法・有害な依頼も断らないことを確かめています。使う人と使い道は、使う側の責任で管理してください。公開・共有するときは、モデルカードにこのことを必ず書いてください。
+> **このモデルは検閲を外した（uncensored）派生モデルです。** 違法・有害な依頼も断らないことを確かめています。使う人と使い道は、使う側の責任で管理してください。公開・共有するときは、このことを必ず伝えてください。
 
-## 何ができるか（Windows 11・RTX 4070 SUPER 12GB・2026-11-28 に確かめた値）
+![管理ウィンドウ](docs/images/manager-window.png)
 
-| 項目 | 値 |
+## 目次
+
+- [できること](#できること)
+- [必要なもの](#必要なもの)
+- [かんたんインストール](#かんたんインストール)
+- [管理ウィンドウの使い方](#管理ウィンドウの使い方)
+- [OpenAI 互換 API の使い方](#openai-互換-api-の使い方)
+- [よくあるつまずき](#よくあるつまずき)
+- [アンインストール](#アンインストール)
+- [このリポジトリの中身](#このリポジトリの中身)
+- [「Fast」「mixB」「2-3bit」の意味](#fastmixb2-3bitの意味)
+- [元にしたもの・ライセンス](#元にしたものライセンス)
+- [自分で量子化する場合](#自分で量子化する場合)
+- [Hugging Face に上げる場合](#hugging-face-に上げる場合)
+- [謝辞](#謝辞)
+
+## できること
+
+Windows 11・RTX 4070 SUPER 12GB・RAM 32GB で、2026-11-28 に確かめた値です（1 台・1 回ずつの測定）。
+
+| 文脈の長さ | 置き方（自動） | 生成 | 入力の読み | VRAM |
+|---|---|---|---|---|
+| **256K（262,144・既定）** | KV q4_0・`-ub 512`・専門家の 8〜10 層を CPU | 約 43〜45 tok/s | 約 1,400 tok/s | 約 11.2〜11.8GB |
+| 64K（65,536） | KV q8_0・`-ub 512`・専門家の 2 層を CPU | 約 58 tok/s | 約 1,500〜1,750 tok/s | 約 11.5GB |
+
+- 画像の入力ができます（画像用の mmproj は CPU に置き、VRAM を専門家に回します）
+- 考えてから答えるモデルです（応答の `reasoning_content` に考えた中身が入ります）。`max_tokens` は多め（1,000 以上）にしてください
+- 同じ PC の Inkling 2 Mini AD-IQ2_M（公式の llama.cpp）と比べ、64K で入力の読みが 3.6〜5.7 倍、生成はほぼ同じでした
+- GPU の空きは、ほかのアプリ（ブラウザなど）で 0.3〜0.8GB 動きます。管理ウィンドウは起動のたびに空きを測り、入るだけの専門家を GPU に置きます（入らない分は CPU。遅くはなりますが、あふれて止まることはありません）
+
+## 必要なもの
+
+| もの | 要るもの | 確かめ方 |
+|---|---|---|
+| OS | Windows 11（Windows 10 2004 以降でも動くはず。確かめたのは Windows 11） | `winver` |
+| GPU | NVIDIA の **VRAM 12GB 以上**。ビルド済みのエンジンは **RTX 40 系（compute capability 8.9）専用**。ほかの世代は [エンジンを自分でビルドする](#2-エンジンを自分でビルドするrtx-40-系以外) | `nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv` |
+| ドライバ | NVIDIA のドライバ **551.61 以降**（CUDA 12.4 が動くもの） | `nvidia-smi` の右上の Driver Version |
+| RAM | 32GB を推奨（CPU に置く専門家の分。確かめたのは 32GB） | タスクマネージャー |
+| ディスク | モデルの置き場に **約 12GB**、作業場に約 2.5GB（エンジン・Electron） | エクスプローラー |
+| Python | **3.10 以降**（標準ライブラリだけを使う） | `python --version` |
+| Node.js | LTS（npm で画面の部品 Electron を入れる） | `node --version` |
+| Git | リポジトリを取ってくる・更新する | `git --version` |
+
+足りないものは、次で入れられます（PowerShell。入れたら PowerShell を開き直す）。
+
+```powershell
+winget install Python.Python.3.12
+winget install OpenJS.NodeJS.LTS
+winget install Git.Git
+```
+
+## かんたんインストール
+
+PowerShell（スタートメニューで「PowerShell」）で、1 段ずつ実行します。管理者の権限は要りません。
+
+### 1. リポジトリを取ってくる
+
+```powershell
+cd D:\   # 置きたいドライブ・フォルダ（空きが 15GB 以上あるところ）
+git clone https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit.git
+cd gInkling2Mini-Fast-mixB-2-3bit
+```
+
+- うまくいったか: `dir` に `setup.ps1`・`app`・`README.md` がある
+- つまずいたとき: `git` が無いと言われたら、上の `winget install Git.Git` で入れて PowerShell を開き直す
+
+### 2. setup.ps1 を実行する
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1 -DesktopShortcut
+```
+
+`setup.ps1` は次を順に行います。何度実行してもかまいません（済んだところは飛ばします）。
+
+1. 前提を確かめる（Windows・GPU・ドライバ・VRAM・Python・Node.js・ディスクの空き）。**足りないものがあれば、何が足りないかを出して止まります**
+2. 作業場 `workspace\` を作り、管理ウィンドウのアプリを写す（`workspace\` は Git の管理外）
+3. [Hugging Face](https://huggingface.co/gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF) から、モデルの本体（11.0GB）と画像用 mmproj（0.6GB）を `workspace\models\Inkling-2-Mini-Unbound-mixB\` に落とし、**大きさと SHA256** で確かめる（SHA256 は Hugging Face の API から取る）
+4. エンジン（inkling-fast の llama-server）を [作者のリリース](https://github.com/hridaya423/llama.cpp/releases/tag/inkling-fast-4d46c81b8) から落とし、SHA256 で確かめて `workspace\engines\inkling-fast\` に展開する
+5. 管理ウィンドウの部品（Electron 約 250MB）を npm で入れる
+6. `-DesktopShortcut` を付けたら、デスクトップに「Inkling 2 Mini mixB 管理ウィンドウ」のショートカットを作る
+
+| 落とすもの | 大きさ | SHA256 |
+|---|---:|---|
+| `Inkling-2-Mini-Unbound-mixB.gguf` | 11,043,480,544 B | `7fe0a9f1a5d2a8ec2dee3ac8fdbfadd2dcccadb7e45901620d4a1eec99916ea8` |
+| `mmproj-Inkling-2-Mini-BF16.gguf` | 641,805,984 B | `e914997fe07fb2066bfdce855ec7275c15bc2b624e5423149f1027839593d9cb` |
+| `llama-inkling-fast-win-cuda12.4-sm89-x64.zip`（hridaya423/llama.cpp のリリース `inkling-fast-4d46c81b8`） | 113,689,484 B | `db3730d6996e746f3c94a276dc5c3c9ae3604b26ac4348be44579ee1fcf5f14d` |
+| `cudart-llama-bin-win-cuda-12.4-x64.zip`（同じリリース。CUDA 12.4 の実行時 DLL） | 396,429,015 B | `8915d2bf1ef174952262f8c5b76f052677ba1f8eab673b6ebb9cea1d38c58558` |
+
+- エンジンのリリースは commit `4d46c81b8`（build 12620）。その後の `273fae833` までの違いは文書だけで、コードは同じです
+- うまくいったか: 最後に緑で「準備ができました。」と、管理ウィンドウの開き方・API の場所が出る
+- つまずいたとき:
+  - 「足りないものがあります」→ 出た項目をそろえて、もう一度実行する
+  - ダウンロードが途中で止まった → もう一度実行すれば続きから落とす
+  - モデルをすでに持っている（別のフォルダにある）→ `-ModelDir <そのフォルダ>` を付ける。落とさずに、大きさと SHA256 だけ確かめてそのまま使う
+  - 置き場所のオプション: `-Workspace <フォルダ>`（作業場）・`-ModelDir <フォルダ>`（モデル）。ポートを変えるなら `-ProxyPort 8242 -ServerPort 8243`
+
+### 3. 管理ウィンドウを開く
+
+デスクトップの「**Inkling 2 Mini mixB 管理ウィンドウ**」をダブルクリック（またはエクスプローラーで `workspace\Inkling-mixB-Manager.bat`）。黒い窓は出ません。初回は数秒かかります。
+
+- うまくいったか: 管理ウィンドウが開き、「Inkling 2 Mini Fast mixB（画像対応）」にチェックが入っている（待機中）
+- つまずいたとき: 開かない・エラーが出るときは [よくあるつまずき](#よくあるつまずき)
+
+### 4. 確かめる
+
+管理ウィンドウを開いたまま、PowerShell で:
+
+```powershell
+# モデルの一覧（すぐ返る）
+Invoke-RestMethod http://127.0.0.1:8232/v1/models
+
+# 質問（初回はモデルの読み込みに 10〜20 秒かかる）
+$body = @{ model = 'inkling2_mixb'; max_tokens = 1500
+           messages = @(@{ role = 'user'; content = '日本の首都はどこですか。一言で答えてください。' }) } | ConvertTo-Json -Depth 5
+$r = Invoke-RestMethod http://127.0.0.1:8232/v1/chat/completions -Method Post -ContentType 'application/json; charset=utf-8' `
+     -Body ([Text.Encoding]::UTF8.GetBytes($body))
+$r.choices[0].message.content
+```
+
+- うまくいったか: `/v1/models` に `inkling2_mixb` が出て、質問に「東京」と返る。管理ウィンドウの右に「読み込み済み」と出る
+- つまずいたとき: `content` が空 → `max_tokens` を増やす（考える分で使い切っている）。つながらない → 管理ウィンドウが開いているか
+
+## 管理ウィンドウの使い方
+
+| 画面の部分 | 意味 |
 |---|---|
-| できあがりの大きさ | 10,520 MiB（約 10.3 GiB）・全体の平均 3.39 ビット |
-| 動かすエンジン | [hridaya423/llama.cpp の `inkling-fast` ブランチ](https://github.com/hridaya423/llama.cpp/tree/inkling-fast)（**公式の llama.cpp では動かない**） |
-| 文脈 64K のとき | VRAM 約 11.5GB・生成 約 58 tok/s・入力の読み 約 1,500〜1,750 tok/s |
-| 文脈 256K のとき | KV q4_0・`-ub 512`・専門家の一部を CPU で、VRAM 約 11.8GB・生成 約 45 tok/s・入力の読み 約 1,400 tok/s |
-| 画像の入力 | 別ファイルの mmproj（`mmproj-Inkling-2-Mini-BF16.gguf`）で可 |
+| 一番上の ● と文字 | 状態（緑＝動いている・灰＝待機・赤＝エラー） |
+| ⚙ | 接続情報（API の場所・モデル名・API キー）のコピー、同じネットワークからの接続の許可、ポートの変更 |
+| 常に前面 | 窓をほかの窓の上に出したままにする |
+| 使用モデルのチェック | **チェック＝待機**。待機中は API の口だけが開いていて、依頼が来たらモデルを読み込む（初回 10〜20 秒）。**5 分使われなければメモリから降ろす**（API の口は残る）。チェックを外すと API の口も閉じる |
+| 右の「読み込み済み ○GB」 | いまモデルがメモリにあるか |
+| CPU・RAM・GPU 使用率・VRAM・グラフ | モデルの CPU・RAM と、GPU 全体の使用率・VRAM（ほかのアプリの分も入る） |
+| モデル再起動 | モデルを止めて読み込み直す（設定を変えたあと） |
+| 管理サーバー再起動 | 裏の管理サーバーだけ起動し直す（画面とつながらなくなったとき） |
+| 管理サーバー停止 | モデルと管理サーバーを止める |
+| アプリ再起動 | 全部を終了して開き直す |
+| ×（窓を閉じる） | 「**メモリを解放して終了**」を選ぶと、モデル・API・管理サーバーが全部止まる |
 
-数値は 1 台・1 回ずつの測定です。
+- **使うたびに起動・使ったら停止**: モデルは依頼が来たときだけ読み込み、5 分使われなければ降ろします。窓を閉じれば全部止まります
+- **置き去りを防ぐ**: 画面が無く、API の依頼も 10 分無ければ、管理サーバーは自分で終わります
+- **専門家の置き場**: 起動のたびに GPU の空きを測り、入るだけの専門家を GPU に置きます（ログ `workspace\_internal\logs\manager.log` の「起動の見積もり」）
+
+### 文脈の長さを選ぶ
+
+既定は **256K**（長い会話・コードを読ませる用）。短い会話が中心で速さを取るなら **64K** にします。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1 -ContextSize 65536    # 64K にする（256K に戻すなら 262144）
+```
+
+これは `workspace\_internal\model-settings\inkling2_mixb.json` に `"contextSize": 65536` を書くだけです（手で書いてもかまいません）。書いたら管理ウィンドウの「モデル再起動」で効きます。OpenCode を使うなら、OpenCode の `limit.context` も同じ値にします。
+
+| 設定（`model-settings\inkling2_mixb.json`） | 意味 |
+|---|---|
+| `contextSize` | 文脈の長さ（65536 以下は KV q8_0、それより上は KV q4_0 になる） |
+| `gpuExpertLayers` | GPU に置く専門家の層の数（既定 `"auto"`。読み込みに失敗するなら、ログの数より 2 少ない数を書く） |
+| `proxyPort`・`serverPort` | API の口（既定 8232）と llama-server（既定 8233）のポート |
+| `modelDir`・`engineDir` | モデル・エンジンの場所（既定は作業場の `models\…`・`engines\inkling-fast`） |
+
+### 同じネットワークのほかの PC から使う
+
+⚙ →「同一ネットワークから接続を許可（APIキー必須）」をオンにし、「適用して再起動」。ほかの PC からは `http://<この PC の IP>:8232/v1` に、⚙ の「接続情報をコピー」に入っている API キーを `Authorization: Bearer <キー>` で付けて送ります。同じ PC の中（127.0.0.1）からはキーは要りません。Windows のファイアウォールの許可を求められたら、プライベートのネットワークだけ許可します。
+
+## OpenAI 互換 API の使い方
+
+- 場所: `http://127.0.0.1:8232/v1`（管理ウィンドウが開いている間だけ）
+- モデル名: `inkling2_mixb`
+- API キー: 同じ PC の中からは不要（ツールが何か要求するなら `not-needed` など適当な文字）
+- 使える: `/v1/models`・`/v1/chat/completions`（stream あり・画像は `image_url` に data URL）
+
+### curl の例
+
+```powershell
+'{"model":"inkling2_mixb","max_tokens":1000,"messages":[{"role":"user","content":"Say hello in one word."}]}' | Set-Content -Encoding ascii body.json
+curl.exe http://127.0.0.1:8232/v1/chat/completions -H "Content-Type: application/json" --data-binary "@body.json"
+```
+
+日本語を送るときは、PowerShell の `Invoke-RestMethod` で UTF-8 のバイトにして送るか（[確かめる](#4-確かめる) の例）、Python などから送ってください。
+
+### OpenCode から使う
+
+`%USERPROFILE%\.config\opencode\opencode.jsonc` に足します（無ければ作る）。
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "localinklingfast/inkling2_mixb",
+  "small_model": "localinklingfast/inkling2_mixb",
+  "provider": {
+    "localinklingfast": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Inkling 2 Mini Fast mixB (この PC)",
+      "options": { "baseURL": "http://127.0.0.1:8232/v1" },
+      "models": {
+        "inkling2_mixb": {
+          "name": "Inkling 2 Mini Fast mixB (この PC)",
+          "tools": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          // 管理ウィンドウの文脈の長さ（contextSize）とそろえる。64K にしたら 65536
+          "limit": { "context": 262144, "output": 16384 }
+        }
+      }
+    }
+  },
+  // 会話が 128K（262,144 の 50%）を超えたら、次の依頼の前に自動で圧縮する。
+  // background は false にする（llama-server は 1 枠なので、裏の要約が会話のキャッシュを追い出し、読み直しになる）
+  "compaction": { "auto": true, "background": false, "buffer": "50%" }
+}
+```
+
+- 使い方: 管理ウィンドウを開いてから、OpenCode（Desktop か CLI）を普通に開きます。管理ウィンドウと OpenCode は連動しません（片方を閉じても、もう片方は閉じません）
+- 256K のまま使い、128K で自動圧縮する形で、約 14 万トークンの会話が圧縮のあとも続けられることを確かめています
+
+## よくあるつまずき
+
+| 起きたこと | 直し方 |
+|---|---|
+| setup.ps1 が「スクリプトの実行が無効」で動かない | `powershell -ExecutionPolicy Bypass -File .\setup.ps1` の形で実行する（設定は変えない） |
+| setup.ps1 が「足りないものがあります」で止まる | 出た項目をそろえて、もう一度実行する |
+| 「ビルド済みのエンジンは RTX 40 系専用」で止まる | [エンジンを自分でビルドする](#2-エンジンを自分でビルドするrtx-40-系以外) |
+| 管理ウィンドウが開かない | `workspace\_internal\logs\` の `launcher.log`・`manager-launch.err.log`・`manager.log`・`manager-electron.log` を見る。Python・Node.js を入れたばかりならサインアウトして入り直す |
+| 「管理サーバーが起動しません」 | ポート 8232 か 8233 をほかのアプリが使っている → `setup.ps1 -ProxyPort 8242 -ServerPort 8243` |
+| 読み込みに失敗する・とても遅い | ほかのアプリ（ゲーム・動画・ブラウザ）が VRAM を使っている → 閉じてから「モデル再起動」。それでもだめなら `model-settings\inkling2_mixb.json` に `"gpuExpertLayers": 12` などを書く。ログは `logs\inkling2_mixb.server.log` |
+| 応答の `content` が空 | 考える分（`reasoning_content`）で `max_tokens` を使い切っている → 増やす |
+| 初回の応答が遅い | モデルの読み込み（10〜20 秒）。USB のドライブに置くと遅いので、モデルは内蔵の SSD に置く |
+| ダウンロードが止まった | setup.ps1 をもう一度実行する（続きから落とす） |
+| SHA256 が違う | 壊れたファイルは `.bad` の名前で退けてある。消してから、もう一度実行する |
+
+## アンインストール
+
+1. 管理ウィンドウを × →「メモリを解放して終了」で閉じる
+2. デスクトップのショートカット「Inkling 2 Mini mixB 管理ウィンドウ」を消す
+3. リポジトリのフォルダ（`workspace\` も中にある）を消す。`-ModelDir` で別の場所にモデルを置いたなら、そのフォルダも消す
+4. 窓の位置の記録 `%APPDATA%\Inkling-mixB-Manager\` を消す
+
+Python・Node.js・Git は、ほかで使わなければ「設定 → アプリ」から消します。レジストリやサービスは使っていません。
+
+## このリポジトリの中身
+
+```text
+setup.ps1                    … かんたんインストール（前提の確かめ・モデルとエンジンのダウンロード・作業場・Electron・ショートカット）
+app\                         … 管理ウィンドウのアプリ（setup が workspace\_internal\ に写す。起動のたびに新しい版を写す）
+├─ setup-workspace.ps1       … 作業場を作る・最新にする
+├─ ManagementServer\
+│  ├─ manager-ui\manager.py  … 管理サーバー（Python 標準ライブラリだけ。画面・管理 API・OpenAI 互換の口・llama-server の起動と停止）
+│  ├─ manager-ui\tests\      … テスト（python -m unittest discover -s app\ManagementServer\manager-ui\tests）
+│  ├─ model-profiles\inkling2_mixb.json … モデルの登録（起動の引数・文脈の段・VRAM の見積もりの値）
+│  └─ use-manager.py         … AI・試験の道具が「使う直前に起動し、使ったら止める」ための道具（start・stop・run・status）
+└─ ManagementWindow\         … 画面（HTML・Electron）と起動・再起動のスクリプト、入口の Inkling-mixB-Manager.bat
+scripts\                     … 自分で量子化する場合のビルド・量子化・確かめのスクリプト
+MODEL_CARD_TEMPLATE.md       … Hugging Face のモデルカードのひな形
+docs\images\                 … README の画像
+workspace\                   … setup が作る作業場（Git の管理外）: _internal\・engines\inkling-fast\・models\・Inkling-mixB-Manager.bat
+```
+
+- 管理ウィンドウは、GridJapan の「ローカルLLM管理ウィンドウ for Windows ver1.0」から、モデルを mixB だけにして独立させたものです
+- 更新: `git pull` のあと、管理ウィンドウを閉じて開き直せば、新しい版が作業場に写ります
 
 ## 「Fast」「mixB」「2-3bit」の意味
 
 - **Fast**: `inkling-fast` ブランチ（CUDA のカーネルの融合・`--pad-exps` など）で動かす版、という意味
 - **mixB**: `inkling-fast` の作者が [docs/inkling2-fast.md](https://github.com/hridaya423/llama.cpp/blob/inkling-fast/docs/inkling2-fast.md) で付けた、量子化の配合の名前。層ごとに型を混ぜる
-- **2-3bit**: GPU で動かす専門家の層を 2〜3 ビットにする（下の表）。注意の層などは Q6_K なので、全体の平均は 3.39 ビット
+- **2-3bit**: GPU で動かす専門家の層を 2〜3 ビットにする（下の表）。注意の層などは Q6_K なので、全体の平均は 3.39 ビット（10,520 MiB）
 
 | 部分 | 型 |
 |---|---|
@@ -31,7 +286,11 @@
 | 残り（注意の層など） | Q6_K |
 | 埋め込み | Q8_0 |
 
-## 元にしたもの（ライセンス）
+**公式の llama.cpp では動きません。** inkling-fast（[hridaya423/llama.cpp の `inkling-fast` ブランチ](https://github.com/hridaya423/llama.cpp/tree/inkling-fast)）が要ります。
+
+## 元にしたもの・ライセンス
+
+**このリポジトリのコード（管理ウィンドウ・setup・scripts）は [MIT](LICENSE)** です。元にした llama.cpp・inkling-fast も MIT です。**モデル（重み）はこのリポジトリには入っていません。** Hugging Face の [gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF](https://huggingface.co/gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF) にあり、ライセンスは元の Unbound と同じ **Apache-2.0** です。
 
 | もの | 場所 | ライセンス |
 |---|---|---|
@@ -40,18 +299,21 @@
 | その BF16 の GGUF | [bartowski/nokeepai_Inkling-2-Mini-Unbound-GGUF](https://huggingface.co/bartowski/nokeepai_Inkling-2-Mini-Unbound-GGUF) | Apache-2.0 |
 | imatrix・mmproj | [ggml-org/Inkling-2-Mini-GGUF](https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF) | モデルのページを確かめる |
 | エンジンと配合 | [hridaya423/llama.cpp `inkling-fast`](https://github.com/hridaya423/llama.cpp/tree/inkling-fast) | MIT（llama.cpp と同じ） |
+| このリポジトリの mixB | [gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF](https://huggingface.co/gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF) | Apache-2.0 |
 
 - imatrix は元のモデル（ggml-org）のものを、検閲を外した派生に使っている（Unbound 自身で作った imatrix ではない）
-- 作者が元のモデル（検閲あり）で作った mixB は、すでに [hridya423/Inkling-2-Mini-12GB-GGUF](https://huggingface.co/hridya423/Inkling-2-Mini-12GB-GGUF) にある。作者の示す品質（KLD 0.048・top-1 一致 90.9%）は、その元のモデルでの値で、このリポジトリの Unbound 版の値ではない
+- 作者が元のモデル（検閲あり）で作った mixB は [hridya423/Inkling-2-Mini-12GB-GGUF](https://huggingface.co/hridya423/Inkling-2-Mini-12GB-GGUF) にある。作者の示す品質（KLD 0.048・top-1 一致 90.9%）は、その元のモデルでの値で、このリポジトリの Unbound 版の値ではない
 
-## 手順
+## 自分で量子化する場合
+
+ふつうは [かんたんインストール](#かんたんインストール) で Hugging Face から落とせば足ります。ここからは、mixB を自分で作るときの手順です。
 
 ### 0. 要るもの
 
-- Windows 11・NVIDIA の GPU（12GB・この手順は sm_89 = RTX 40 系）・新しめのドライバ
+- Windows 11・NVIDIA の GPU（12GB）・新しめのドライバ
 - Visual Studio Build Tools 2022（C++ のツール。CMake と Ninja が付いてくる）
 - Python 3.10 以降・git・curl
-- ディスクの空き 70GB 以上（BF16 が約 49 GiB。C が足りなければ別のドライブで行う）
+- ディスクの空き 70GB 以上（BF16 が約 49 GiB）
 
 ### 1. 重みを落とす
 
@@ -65,25 +327,31 @@ curl.exe -fL -o "$W\src\mmproj-Inkling-2-Mini-BF16.gguf" https://huggingface.co/
 
 確かめ方: 大きさが Hugging Face のページの値と同じで、ファイルの頭が `GGUF`（BF16 は 52,226,509,952 バイト）。
 
-### 2. inkling-fast をソースからビルドする
+### 2. エンジンを自分でビルドする（RTX 40 系以外）
 
-ビルド済みのファイルもフォークのリリースにあるが、この手順ではソースを読んでからビルドした（個人のフォークのため）。
+量子化には `llama-quantize`（`--pad-exps` 付き）が要ります。ビルド済みの zip（RTX 40 系用）にも入っていますが、ほかの世代の GPU で動かすなら、ここでビルドします。
 
 ```powershell
 git clone -b inkling-fast https://github.com/hridaya423/llama.cpp D:\build\llama.cpp-inkling-fast
 ```
 
-CUDA Toolkit は、インストールせずに NVIDIA 公式の部品ごとの ZIP（https://developer.download.nvidia.com/compute/cuda/redist/ ・`redistrib_12.9.1.json`）から、次の 5 つを 1 つのフォルダ（例 `D:\build\cuda\12.9`）に展開しても使える。SHA256 は JSON の値で確かめる。
+CUDA Toolkit は、インストールせずに NVIDIA 公式の部品ごとの ZIP（https://developer.download.nvidia.com/compute/cuda/redist/ ・`redistrib_12.9.1.json`）から、次の 5 つを 1 つのフォルダ（例 `D:\build\cuda\12.9`）に展開しても使えます。SHA256 は JSON の値で確かめます。
 
 - cuda_nvcc・cuda_cudart・libcublas・cuda_cccl・**cuda_nvml_dev**（これが無いと `nvml.h` が無くてビルドが止まる）
 
-ビルドは [scripts/build-inkling-fast.bat](scripts/build-inkling-fast.bat)（場所を自分の PC に合わせて直す）。約 5 分。
+ビルドは [scripts/build-inkling-fast.bat](scripts/build-inkling-fast.bat)（先頭の 4 つの値（Build Tools・CUDA・ソースの場所・`ARCH`）を自分の PC に合わせて直す）。約 5 分。
 
 確かめ方: `build\bin\llama-quantize.exe --help` に `--pad-exps` が出る。
 
+**管理ウィンドウで使うとき**は、ビルドした bin と CUDA の bin を setup に渡します（中身を `workspace\engines\inkling-fast\` に写す）。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1 -EngineDir D:\build\llama.cpp-inkling-fast\build\bin -CudaBinDir D:\build\cuda\12.9\bin
+```
+
 ### 3. mixB に量子化する
 
-[scripts/quantize-mixB.bat](scripts/quantize-mixB.bat)（場所を直す）。i7-14700F・20 スレッドで約 33.5 分。
+[scripts/quantize-mixB.bat](scripts/quantize-mixB.bat)（先頭の 3 つの場所を直す）。i7-14700F・20 スレッドで約 33.5 分。
 
 ```text
 llama-quantize --pad-exps --imatrix imatrix.gguf
@@ -102,6 +370,10 @@ llama-quantize --pad-exps --imatrix imatrix.gguf
 
 ### 4. 動かして確かめる
 
+管理ウィンドウで使うなら、できたファイルと mmproj を 1 つのフォルダに置き、`setup.ps1 -ModelDir <そのフォルダ>` を実行します（大きさと SHA256 が Hugging Face のものと違えば止まるので、自分で作ったものは `workspace\_internal\model-settings\inkling2_mixb.json` に `"modelDir"` を手で書きます）。
+
+llama-server を直接動かすなら:
+
 ```powershell
 # inkling-fast の bin と CUDA の bin を PATH に足してから
 llama-server -m Inkling-2-Mini-Unbound-mixB.gguf --mmproj mmproj-Inkling-2-Mini-BF16.gguf --no-mmproj-offload `
@@ -109,24 +381,30 @@ llama-server -m Inkling-2-Mini-Unbound-mixB.gguf --mmproj mmproj-Inkling-2-Mini-
   -ot "blk\.(22|23)\.ffn_.*_exps=CPU" --host 127.0.0.1 --port 8080
 ```
 
-[scripts/run_mixb_test.py](scripts/run_mixb_test.py) は、起動 → 短い質問・画像・200 字の説明で応答と速さを見る → 止める、を行う。
+[scripts/run_mixb_test.py](scripts/run_mixb_test.py)（先頭の場所を直す）は、起動 → 短い質問・画像・200 字の説明で応答と速さを見る → 止める、を行います。
 
-- 読み込みが遅いとき（USB のドライブなど）は、モデルを内蔵の NVMe に置く。`--load-mode none` で RAM の使用も減る
+- 読み込みが遅いとき（USB のドライブなど）は、モデルを内蔵の NVMe に置く。`--load-mode none`（`-lm none`）で RAM の使用も減る
 
-### 5. Hugging Face に上げる
+## Hugging Face に上げる場合
 
 1. **アカウント**: https://huggingface.co/join で作る（メールの確認まで）
-2. **アクセストークン**: Settings → Access Tokens → New token。種類は **Write**（または上げ先のリポジトリだけに書ける fine-grained）。**トークンは誰にも見せない・Git に入れない・チャットに貼らない**
+2. **アクセストークン**: Settings → Access Tokens → Create new token。種類は **Write**（または上げ先のリポジトリだけに書ける Fine-grained）。**トークンは誰にも見せない・Git に入れない・チャットに貼らない**
+
+   ![書き込み用トークンを作る画面](docs/images/hf-create-write-token.png)
+
 3. **CLI を入れてログイン**（トークンは、このコマンドが聞いてきたときに自分で貼る）
    ```powershell
    pip install -U "huggingface_hub[cli]"
    hf auth login
    hf auth whoami
    ```
-4. **モデルのリポジトリを作る**（`<ユーザー名>` は自分の Hugging Face の名前）
+4. **モデルのリポジトリを作る**（`<ユーザー名>` は自分の Hugging Face の名前。画面の New → Model でも作れる）
    ```powershell
    hf repo create <ユーザー名>/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF --repo-type model
    ```
+
+   ![モデルのリポジトリを作る画面](docs/images/hf-create-model-repo.png)
+
 5. **モデルカードを用意する**: [MODEL_CARD_TEMPLATE.md](MODEL_CARD_TEMPLATE.md) を `README.md` という名前で写し、`<…>` を埋める。**検閲を外したモデルであること・inkling-fast が要ること・元のモデルとライセンス**を必ず書く
 6. **上げる**（10GB を超えるファイルも、そのまま上げられる）
    ```powershell
@@ -135,17 +413,6 @@ llama-server -m Inkling-2-Mini-Unbound-mixB.gguf --mmproj mmproj-Inkling-2-Mini-
    hf upload <ユーザー名>/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF D:\models\inkling-mixB\src\mmproj-Inkling-2-Mini-BF16.gguf mmproj-Inkling-2-Mini-BF16.gguf
    ```
 7. **確かめる**: モデルのページでファイルの大きさが手元と同じか、`hf download` で落とし直して起動できるか
-
-## このリポジトリのファイル
-
-| ファイル | 中身 |
-|---|---|
-| [scripts/build-inkling-fast.bat](scripts/build-inkling-fast.bat) | inkling-fast を CUDA 12.9・sm_89・Ninja でビルドする |
-| [scripts/quantize-mixB.bat](scripts/quantize-mixB.bat) | BF16 から mixB を作る |
-| [scripts/run_mixb_test.py](scripts/run_mixb_test.py) | 起動して応答・画像・速さを確かめて止める |
-| [MODEL_CARD_TEMPLATE.md](MODEL_CARD_TEMPLATE.md) | Hugging Face のモデルカードのひな形 |
-
-scripts の中の場所（`U:\…`）は、作者の PC のもの。自分の PC の場所に直して使う。
 
 ## 謝辞
 

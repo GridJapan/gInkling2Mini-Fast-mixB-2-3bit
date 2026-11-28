@@ -1,8 +1,12 @@
+# 起動 → 短い質問・画像・200 字の説明で応答と速さを見る → 止める。下の 4 つの場所を自分の PC に合わせて直す
 import subprocess, time, json, urllib.request, os, base64, struct, zlib, datetime
-BIN=r'U:\build\llama.cpp-inkling-fast\build\bin'
-env=dict(os.environ); env['PATH']=r'U:\build\cuda\12.9\bin;'+BIN+';'+env['PATH']
-args=[BIN+r'\llama-server.exe','-m',r'U:\models\inkling-mixB\Inkling-2-Mini-Unbound-mixB.gguf','--mmproj',r'U:\models\inkling-mixB\src\mmproj-Inkling-2-Mini-BF16.gguf','--no-mmproj-offload','-ngl','99','-fa','on','--jinja','-c','65536','-b','512','-ub','512','-ctk','q8_0','-ctv','q8_0','-t','8','-np','1','-ot',r'blk\.(22|23)\.ffn_.*_exps=CPU','--host','127.0.0.1','--port','8340']
-log=open(r'U:\build\test\server.log','w',encoding='utf-8')
+BIN=r'D:\build\llama.cpp-inkling-fast\build\bin'          # inkling-fast の llama-server.exe のあるフォルダ
+CUDA_BIN=r'D:\build\cuda\12.9\bin'                         # CUDA の DLL のあるフォルダ（BIN に DLL を置いたなら空でよい）
+W=r'D:\models\inkling-mixB'                                # mixB と src\mmproj のあるフォルダ
+LOG=os.path.join(W,'run_mixb_test.server.log')
+env=dict(os.environ); env['PATH']=CUDA_BIN+';'+BIN+';'+env['PATH']
+args=[BIN+r'\llama-server.exe','-m',W+r'\Inkling-2-Mini-Unbound-mixB.gguf','--mmproj',W+r'\src\mmproj-Inkling-2-Mini-BF16.gguf','--no-mmproj-offload','-ngl','99','-fa','on','--jinja','-c','65536','-b','512','-ub','512','-ctk','q8_0','-ctv','q8_0','-t','8','-np','1','-ot',r'blk\.(22|23)\.ffn_.*_exps=CPU','--host','127.0.0.1','--port','8340']
+log=open(LOG,'w',encoding='utf-8')
 def now(): return datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
 def vram(): return subprocess.run(['nvidia-smi','--query-gpu=memory.used','--format=csv,noheader,nounits'],capture_output=True,text=True).stdout.strip()
 print(now(),'start  VRAM(before)=',vram(),'MiB')

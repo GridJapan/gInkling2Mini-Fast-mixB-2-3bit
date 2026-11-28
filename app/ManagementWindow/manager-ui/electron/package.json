@@ -1,0 +1,12 @@
+{
+  "name": "inkling-mixb-manager-window",
+  "productName": "Inkling 2 Mini Fast mixB 管理ウィンドウ",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Manager window for Inkling 2 Mini Fast mixB (llama-server, Windows)",
+  "main": "main.js",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "45.2.3"
+  }
+}
