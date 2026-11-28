@@ -78,7 +78,11 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outli
 
 /* ── 巻頭の記事 ───────────────── */
 .lead { display: grid; gap: 28px; padding: 34px 0 10px; }
-@media (min-width: 960px) { .lead { grid-template-columns: 1.45fr 1fr; gap: 48px; } }
+.lead-head { grid-area: head; } .warning { grid-area: warn; } .lead-body { grid-area: body; }
+.lead { grid-template-areas: "head" "warn" "body"; }
+@media (min-width: 960px) {
+  .lead { grid-template-columns: 1.45fr 1fr; grid-template-areas: "head warn" "body warn"; column-gap: 48px; row-gap: 0; }
+}
 
 .kicker {
   font-family: var(--sans); font-size: 12.5px; font-weight: 700; letter-spacing: .14em;
@@ -88,18 +92,19 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outli
   font-weight: 800; font-size: clamp(27px, 4.4vw, 46px); line-height: 1.38;
   margin: 0 0 18px; letter-spacing: .01em;
 }
-.deck { font-size: clamp(17px, 2vw, 20px); line-height: 1.85; color: var(--ink-2); margin: 0 0 22px; font-weight: 500; }
+.deck { font-size: clamp(17px, 2vw, 20px); line-height: 1.85; color: var(--ink-2); margin: 0 0 4px; font-weight: 500; }
 
 .summary-en {
   font-family: var(--serif-en); font-style: italic; font-size: 16px; line-height: 1.7;
   border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-  padding: 12px 0; margin: 0 0 24px; color: var(--ink);
+  padding: 12px 0; margin: 18px 0 24px; color: var(--ink);
 }
 .summary-en b { font-style: normal; font-weight: 700; }
 
 .cols { column-gap: 32px; }
 @media (min-width: 720px) { .cols { columns: 2; column-rule: 1px solid var(--rule-thin); } }
-.cols p { margin: 0 0 1em; text-align: justify; text-justify: inter-character; }
+.cols p { margin: 0 0 1em; }
+@media (min-width: 720px) { .cols p { text-align: justify; text-justify: inter-character; } }
 .cols p:first-child::first-letter {
   float: left; font-weight: 800; font-size: 4.1em; line-height: .9;
   margin: .08em .1em 0 0; color: var(--accent);

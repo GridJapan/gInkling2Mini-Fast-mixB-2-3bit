@@ -40,19 +40,10 @@
 <main id="main" class="wrap">
 
   <section class="lead" aria-labelledby="headline">
-    <div>
+    <div class="lead-head">
       <p class="kicker">ローカル LLM ・ Windows</p>
       <h1 id="headline" class="headline">12GB の GPU で、Inkling 2 Mini を<br>文脈 256K のまま動かす</h1>
       <p class="deck">検閲を外した派生 Inkling 2 Mini Unbound を、mixB という配合で量子化しました。RTX 4070 SUPER 12GB で、文脈 256K のまま生成が約 43〜45 tok/s でした。</p>
-
-      <p class="summary-en" lang="en"><b>English summary.</b> Run <b>Inkling 2 Mini Unbound</b> (an uncensored derivative) on a <b>12 GB NVIDIA GPU on Windows</b> at about 45 tok/s with a 256K context, using the <b>mixB</b> quantization (MoE experts at 2–3 bit) and the <a href="https://github.com/hridaya423/llama.cpp/tree/inkling-fast">inkling-fast</a> build of llama.cpp. <code>setup.ps1</code> downloads the model and a prebuilt engine (RTX 40 series) and installs a small manager window with an OpenAI-compatible API on <code>http://127.0.0.1:8232/v1</code>. The rest of this page is in Japanese.</p>
-
-      <div class="cols">
-        <p>Inkling 2 Mini は、画像も読める MoE（専門家を混ぜる型）のモデルです。このリポジトリは、検閲を外した派生 nokeepai/Inkling-2-Mini-Unbound を、12GB の NVIDIA GPU の Windows で動かすための一式です。</p>
-        <p>量子化は、hridaya423 の inkling-fast（llama.cpp の派生）の作者が名付けた配合 mixB に合わせました。GPU で動かす専門家の層を 2〜3 ビットにし、注意の層などは Q6_K に残します。全体の平均は 3.39 ビット（10,520 MiB）です。</p>
-        <p>公式の llama.cpp では動きません。inkling-fast のエンジンが要ります。<code>setup.ps1</code> を 1 回実行すると、モデル・エンジン・管理ウィンドウがそろいます。</p>
-        <p>管理ウィンドウは、依頼が来たときにモデルを読み込み、5 分使われなければメモリから降ろします。OpenAI 互換の API を出すので、OpenCode などからそのまま使えます。</p>
-      </div>
     </div>
 
     <aside id="warning" class="warning" aria-labelledby="warning-title">
@@ -62,6 +53,17 @@
       <p>公開・共有するときは、このことを必ず伝えてください。</p>
       <p class="en" lang="en">This is an uncensored derivative. It does not refuse illegal or harmful requests. You are responsible for how it is used.</p>
     </aside>
+
+    <div class="lead-body">
+      <p class="summary-en" lang="en"><b>English summary.</b> Run <b>Inkling 2 Mini Unbound</b> (an uncensored derivative) on a <b>12 GB NVIDIA GPU on Windows</b> at about 45 tok/s with a 256K context, using the <b>mixB</b> quantization (MoE experts at 2–3 bit) and the <a href="https://github.com/hridaya423/llama.cpp/tree/inkling-fast">inkling-fast</a> build of llama.cpp. <code>setup.ps1</code> downloads the model and a prebuilt engine (RTX 40 series) and installs a small manager window with an OpenAI-compatible API on <code>http://127.0.0.1:8232/v1</code>. The rest of this page is in Japanese.</p>
+
+      <div class="cols">
+        <p>Inkling 2 Mini は、画像も読める MoE（専門家を混ぜる型）のモデルです。このリポジトリは、検閲を外した派生 nokeepai/Inkling-2-Mini-Unbound を、12GB の NVIDIA GPU の Windows で動かすための一式です。</p>
+        <p>量子化は、hridaya423 の inkling-fast（llama.cpp の派生）の作者が名付けた配合 mixB に合わせました。GPU で動かす専門家の層を 2〜3 ビットにし、注意の層などは Q6_K に残します。全体の平均は 3.39 ビット（10,520 MiB）です。</p>
+        <p>公式の llama.cpp では動きません。inkling-fast のエンジンが要ります。<code>setup.ps1</code> を 1 回実行すると、モデル・エンジン・管理ウィンドウがそろいます。</p>
+        <p>管理ウィンドウは、依頼が来たときにモデルを読み込み、5 分使われなければメモリから降ろします。OpenAI 互換の API を出すので、OpenCode などからそのまま使えます。</p>
+      </div>
+    </div>
   </section>
 
   <div class="figure-row">
