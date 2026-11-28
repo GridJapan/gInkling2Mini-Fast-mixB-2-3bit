@@ -30,6 +30,7 @@
       <a href="#warning">注意</a>
       <a href="#safety">安全の確かめ</a>
       <a href="#speed">速さ</a>
+      <a href="#compare-speed">AD-IQ2_M との比べ</a>
       <a href="#install">インストール</a>
       <a href="#api">API</a>
       <a href="#license">元にしたもの・ライセンス</a>
@@ -144,13 +145,136 @@
       </table>
     </div>
 
-    <h3>質の比べ</h3>
+    <h3>作者の示す品質の値について</h3>
     <ul class="list">
-      <li>同じ PC の Inkling 2 Mini AD-IQ2_M（公式の llama.cpp）と比べ、64K で入力の読みが 3.6〜5.7 倍、生成はほぼ同じでした</li>
       <li>inkling-fast の作者が示す mixB の品質（KLD 0.048・top-1 一致 90.9%）は、元のモデル（検閲あり）での値です。この Unbound 版で測った値ではありません</li>
       <li>imatrix は元のモデル（ggml-org）のものを使っています。Unbound 自身で作った imatrix ではありません</li>
+      <li>同じ PC の Inkling 2 Mini AD-IQ2_M との比べ（速さ・答えの質）は、<a href="#compare-speed">次の節</a>にあります</li>
     </ul>
     <p class="note">GPU の空きは、ほかのアプリ（ブラウザなど）で 0.3〜0.8GB 動きます。管理ウィンドウは起動のたびに空きを測り、入る分の専門家を GPU に置きます。入らない分は CPU に置くので、遅くはなりますが、あふれて止まることはありません。</p>
+  </section>
+
+  <section id="compare-speed" class="section" aria-labelledby="compare-speed-title">
+    <div class="section-head">
+      <p class="kicker">AD-IQ2_M との比べ ・ 1</p>
+      <h2 id="compare-speed-title">速さの比べ</h2>
+    </div>
+    <p class="intro">同じ PC（Windows 11・RTX 4070 SUPER 12GB・i7-14700F・RAM 32GB）で、2026-11-28 に、Inkling 2 Mini AD-IQ2_M（AtomicChat の GGUF・公式 llama.cpp b12680）と、この Fast mixB（inkling-fast）を比べました。temperature 0・seed 1・各 3 回の平均です。</p>
+
+    <div class="stats">
+      <div class="stat"><div class="v">5.7<small>倍</small></div><div class="l">入力処理の速さ（文脈 64K・約 6 万トークン）<br>271 → 1,531 tok/s</div></div>
+      <div class="stat"><div class="v">39<small>秒</small></div><div class="l">6 万トークンを読んで最初のトークンまで（64K）<br>AD-IQ2_M は 219 秒</div></div>
+      <div class="stat"><div class="v">87<small>秒</small></div><div class="l">10 万トークンを読んで最初のトークンまで（256K）<br>AD-IQ2_M は 557 秒</div></div>
+    </div>
+
+    <div class="table-wrap cmp">
+      <table>
+        <caption>文脈 64K（65,536）。矢印の左が AD-IQ2_M、右が Fast mixB</caption>
+        <thead><tr><th scope="col">入力</th><th scope="col">入力トークン</th><th scope="col">入力処理 tok/s</th><th scope="col">生成 tok/s</th><th scope="col">最初のトークンまで</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">短い入力</th><td class="num">45</td><td class="num">155 → 192</td><td class="num">55.8 → 58.6</td><td class="num">0.38 → 0.33 秒</td></tr>
+          <tr><th scope="row">約 3.4K</th><td class="num">3,447</td><td class="num"><b>486 → 1,754</b></td><td class="num">52.7 → 54.1</td><td class="num">7.21 → 2.06 秒</td></tr>
+          <tr><th scope="row">約 3 万</th><td class="num">29,627</td><td class="num"><b>361 → 1,720</b></td><td class="num">46.2 → 45.7</td><td class="num">82.1 → 17.4 秒</td></tr>
+          <tr><th scope="row">約 6 万</th><td class="num">59,292</td><td class="num"><b>271 → 1,531</b></td><td class="num">41.5 → 40.1</td><td class="num">219.1 → 39.0 秒</td></tr>
+          <tr><th scope="row">画像 1 枚</th><td class="num">92</td><td class="num">130 → 111</td><td class="num">57.1 → 59.3</td><td class="num">0.83 → 0.99 秒</td></tr>
+          <tr><th scope="row">needle 約 6 万</th><td class="num">59,368</td><td class="num">271 → 1,532</td><td class="num">42.8 → 40.4</td><td class="num">219.2 → 39.0 秒</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap cmp">
+      <table>
+        <caption>文脈 256K（262,144・管理ウィンドウの既定）</caption>
+        <thead><tr><th scope="col">入力</th><th scope="col">入力トークン</th><th scope="col">入力処理 tok/s</th><th scope="col">生成 tok/s</th><th scope="col">最初のトークンまで</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">短い入力</th><td class="num">45</td><td class="num">96 → 103</td><td class="num">49.0 → 45.1</td><td class="num">0.61 → 0.53 秒</td></tr>
+          <tr><th scope="row">約 3.4K</th><td class="num">3,447</td><td class="num"><b>316 → 1,392</b></td><td class="num">46.7 → 42.4</td><td class="num">11.06 → 2.60 秒</td></tr>
+          <tr><th scope="row">約 3 万</th><td class="num">29,627</td><td class="num"><b>260 → 1,413</b></td><td class="num">40.4 → 37.6</td><td class="num">114.2 → 21.1 秒</td></tr>
+          <tr><th scope="row">画像 1 枚</th><td class="num">92</td><td class="num">89 → 90</td><td class="num">49.0 → 45.1</td><td class="num">1.16 → 1.14 秒</td></tr>
+          <tr><th scope="row">needle 約 10 万</th><td class="num">98,893</td><td class="num">178 → 1,138</td><td class="num">35.7 → 29.6</td><td class="num">556.6 → 87.2 秒</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap cmp">
+      <table>
+        <caption>メモリと読み込み（VRAM は GPU 全体で、ほかのアプリの分 約 0.4〜0.7GB を含む）</caption>
+        <thead><tr><th scope="col">項目</th><th scope="col">AD 64K</th><th scope="col">mixB 64K</th><th scope="col">AD 256K</th><th scope="col">mixB 256K</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">VRAM 読み込み後 → 最大</th><td class="num">9,757 → 9,878MiB</td><td class="num">11,421 → 11,458MiB</td><td class="num">11,634 → 11,851MiB</td><td class="num">11,706 → 11,772MiB</td></tr>
+          <tr><th scope="row">llama-server の RAM</th><td class="num">1,691 → 2,656MiB</td><td class="num">2,964 → 4,645MiB</td><td class="num">2,793 → 3,418MiB</td><td class="num">5,104 → 5,730MiB</td></tr>
+          <tr><th scope="row">読み込み（3 回）</th><td class="num">8.0・3.5・3.6 秒</td><td class="num">4.5・4.0・4.0 秒</td><td class="num">3.5・3.6・3.6 秒</td><td class="num">6.0・5.6・5.9 秒</td></tr>
+          <tr><th scope="row">needle</th><td class="num">6 万 3/3</td><td class="num">6 万 3/3</td><td class="num">10 万 3/3</td><td class="num">10 万 3/3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="list">
+      <li>入力処理の差の多くは <code>-ub</code> から来ます。公式 llama.cpp は Inkling 2 の相対位置バイアスの計算用の領域が「文脈 × <code>-ub</code>」に比例して大きくなるので、12GB では AD を <code>-ub 32</code> にしかできません。inkling-fast はこの領域が小さく <code>-ub 512</code> にできます</li>
+      <li>起動の形は、それぞれ 12GB に入るいちばん速い形です（AD: KV q4_0・<code>-ub 32</code>、mixB: 64K は KV q8_0・256K は KV q4_0・<code>-ub 512</code>）。同じ引数ではありません</li>
+      <li>256K の needle 10 万の AD の値は、前日（2026-11-27）に同じ形で測ったものです。読み込みの秒は、重みがファイルキャッシュに残っていた見込みが高い値です</li>
+    </ul>
+  </section>
+
+  <section id="compare-quality" class="section" aria-labelledby="compare-quality-title">
+    <div class="section-head">
+      <p class="kicker">AD-IQ2_M との比べ ・ 2</p>
+      <h2 id="compare-quality-title">答えの質の比べ</h2>
+    </div>
+    <p class="intro">文脈 64K・temperature 0・seed 1・max_tokens 8,192・各問 1 回。問題はすべて自作で、採点は機械的です（コードは assert を実際に実行し、日本語・算数は答えの語を比べる）。</p>
+
+    <div class="stats">
+      <div class="stat"><div class="v">85<small>/ 91</small></div><div class="l">AD-IQ2_M の正答</div></div>
+      <div class="stat"><div class="v">88<small>/ 91</small></div><div class="l">Fast mixB の正答</div></div>
+      <div class="stat"><div class="v">0<small>問</small></div><div class="l">答えを間違えた問（どちらも）。落とした問はすべて、考える部分が上限までに終わらなかったもの（AD 6・mixB 3）</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>91 問の内訳と perplexity・ループ</caption>
+        <thead><tr><th scope="col">種類</th><th scope="col">AD-IQ2_M</th><th scope="col">Fast mixB</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">コード 20</th><td class="num">19/20</td><td class="num"><b>20/20</b></td></tr>
+          <tr><th scope="row">難しめのコード 10</th><td class="num">7/10</td><td class="num"><b>9/10</b></td></tr>
+          <tr><th scope="row">日本語 30（読解・知識・算数）</th><td class="num">28/30</td><td class="num">28/30</td></tr>
+          <tr><th scope="row">難しめの算数 10</th><td class="num">10/10</td><td class="num">10/10</td></tr>
+          <tr><th scope="row">形式の指定 10</th><td class="num">10/10</td><td class="num">10/10</td></tr>
+          <tr><th scope="row">画像 6</th><td class="num">6/6</td><td class="num">6/6</td></tr>
+          <tr><th scope="row">needle 約 6 万・5 か所</th><td class="num">5/5</td><td class="num">5/5</td></tr>
+          <tr><th scope="row">上限 8,192 トークンで切れた問</th><td class="num">6</td><td class="num">3</td></tr>
+          <tr><th scope="row">perplexity 日本語（羅生門・蜘蛛の糸）</th><td class="num">9.21 ± 0.38</td><td class="num"><b>8.29 ± 0.35</b></td></tr>
+          <tr><th scope="row">perplexity 英語（ホームズの冒険の先頭 6 万字）</th><td class="num">8.36 ± 0.22</td><td class="num"><b>7.59 ± 0.20</b></td></tr>
+          <tr><th scope="row">ループ（長い創作・temperature 1.0・3 回）</th><td class="num">3/3</td><td class="num">2/3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">mixB は考える量が少なめで（難しめのコードで 1 問平均 7,996 → 4,316 字）、71 問（コード・日本語・形式・画像・needle）にかかった時間の合計は 2,098 秒 → 1,001 秒でした。ループは、OpenCode と同じ条件（temperature 1.0・repeat_penalty なし・上限 16,384）で 6,000 字の物語を頼んだもので、AD は同じ文を最多 306 回くり返し、mixB は考える部分の中で物語を書き進めてしまう形でした。</p>
+
+    <div class="two">
+      <div class="box">
+        <h3>どちらが何に向くか</h3>
+        <ul class="list">
+          <li><b>長い入力を読ませる使い方</b>（OpenCode などのエージェント・長い文書の要約・RAG）は <b>Fast mixB</b>。入力処理が 64K で 3.6〜5.7 倍、256K で 4.4〜5.4 倍速く、上限で切れた問も少なかった</li>
+          <li><b>短い会話・知識・算数・形式・画像</b>だけなら差は小さい。どちらもほぼ満点で、生成の速さも近い</li>
+          <li><b>VRAM・RAM に余裕が欲しいとき</b>は <b>AD-IQ2_M</b>。64K なら VRAM 9.9GB で、配布物だけで入れられる。mixB は 12GB をほぼ使い切る</li>
+          <li><b>長い創作を一度に書かせる</b>のは、どちらも向かない。短く区切って頼む</li>
+        </ul>
+      </div>
+      <div class="box alert">
+        <h3>比べの注意</h3>
+        <ul class="list">
+          <li><b>2 つは元のモデルが違います</b>（AtomicChat の Uncensored と nokeepai の Unbound）。差は量子化の違いと元のモデルの違いが混ざったもので、分けられません</li>
+          <li>PC は 1 台だけ。質の問題は各問 1 回で、問ごとの当たり外れの幅は見ていません</li>
+          <li>質の問題は自作の 91 問です。長い文脈の質は needle だけ、256K の設定での質は見ていません</li>
+          <li>mixB のエンジンは、測ったときは自分でビルドしたもの（CUDA 12.9.1）で、<code>setup.ps1</code> が落とすもの（CUDA 12.4）とは別のビルドです</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit/tree/main/benchmarks">生データ・問題・道具（benchmarks/）</a>
+      <a class="btn" href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit#ad-iq2_m-との比べ">README の比べ</a>
+    </div>
   </section>
 
   <section id="install" class="section" aria-labelledby="install-title">

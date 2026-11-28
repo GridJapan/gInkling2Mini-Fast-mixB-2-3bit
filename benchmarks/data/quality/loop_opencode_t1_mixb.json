@@ -1,0 +1,122 @@
+{
+ "date": "2026-11-28 12:11",
+ "label": "inkling2_mixb 64K",
+ "base": "http://127.0.0.1:8232/v1",
+ "template": true,
+ "templateSampling": {
+  "temperature": null,
+  "top_p": null,
+  "top_k": null,
+  "min_p": null,
+  "repeat_penalty": null,
+  "presence_penalty": null,
+  "frequency_penalty": null
+ },
+ "systemChars": 19362,
+ "tools": 12,
+ "prompt": "灯台守の老人と、毎晩その灯台に手紙を届けに来るカモメの物語を書いてください。季節が一巡りする一年の出来事を、章に分けて、できるだけ長く（6,000 字くらい）書いてください。",
+ "runs": [
+  {
+   "variant": "opencode_t1",
+   "extra": {
+    "temperature": 1.0,
+    "repeat_penalty": 1.0
+   },
+   "seed": 1,
+   "seconds": 337.8,
+   "genTokens": 16384,
+   "genTokPerSec": 49.47731936939204,
+   "promptTokens": 11020,
+   "content": {
+    "chars": 0,
+    "sentences": 0,
+    "maxSentenceRepeat": 0,
+    "topSentenceHead": "",
+    "distinctSentenceRatio": null,
+    "tailRepeatChars": 0,
+    "loop": false
+   },
+   "reasoning": {
+    "chars": 44288,
+    "sentences": 584,
+    "maxSentenceRepeat": 13,
+    "topSentenceHead": "「灯台の光は、とても綺麗です",
+    "distinctSentenceRatio": 0.62,
+    "tailRepeatChars": 0,
+    "loop": true
+   },
+   "contentTail": "",
+   "reasoningTail": "、カモメを待っていた。\n\nカモメは、毎晩、手紙を届けてきた。\n\nそして、一郎は、毎晩、返事を書いていた。\n\n手紙は、一郎と少女の間で、交わされていった。\n\n一郎は、美佐子のことを少女に書いた。\n\n「美佐子は、私の妻です。亡くなってから、私は灯台で一人暮らしをしています。」\n\n少女は、返事を書いた。\n\n「私の母は、病気で、灯台のことを見ています。私は、灯台の光を見て、母を思い出します。」\n\n一郎は、少女の手紙を読みながら、涙を流していた。\n\n**第4章 四月・夏**\n\n夏が来た。\n\n一郎は、少女の手紙を読みながら、自分の部屋で笑っていた。\n\n少女は、灯台の光を見て、夏のことを書いた。\n\n「灯台の光は、夏でもとても綺麗です。私は、海を見て、灯台の光を見て、夏を思い出します。」\n\n一郎は、少女の手紙を読みながら、美佐子のことを思い出した。\n\n美佐子は、灯台の光を見て、笑っていた。\n\n一郎は、美佐子のことを少女に書いた。\n\n「美佐子は、灯台の光を見て、笑っていました。」\n\n少女は、返事を書いた。\n\n「灯台の光は、とても綺麗です。私も、灯台の光を見て、笑っています。」\n\n**第5章 五月・村**\n\n五月になると、少女は、自分の村のことを書き始めた。\n\n「村は、とても小さいです。人は、みんな忙しくて、私のことを知らないです。」\n\n一郎は、少女の手紙を読みながら、村のことを想像していた。\n\n「私",
+   "loop": true
+  },
+  {
+   "variant": "opencode_t1",
+   "extra": {
+    "temperature": 1.0,
+    "repeat_penalty": 1.0
+   },
+   "seed": 2,
+   "seconds": 337.7,
+   "genTokens": 16384,
+   "genTokPerSec": 49.51488664024134,
+   "promptTokens": 11020,
+   "content": {
+    "chars": 0,
+    "sentences": 0,
+    "maxSentenceRepeat": 0,
+    "topSentenceHead": "",
+    "distinctSentenceRatio": null,
+    "tailRepeatChars": 0,
+    "loop": false
+   },
+   "reasoning": {
+    "chars": 50226,
+    "sentences": 544,
+    "maxSentenceRepeat": 10,
+    "topSentenceHead": "Let me draft:",
+    "distinctSentenceRatio": 0.526,
+    "tailRepeatChars": 0,
+    "loop": true
+   },
+   "contentTail": "",
+   "reasoningTail": "tters are from the wife — the seagull delivers them. The keeper doesn't know who writes them. As the year passes, the keeper writes replies — letters to the wife, which the seagull carries back. In the end, the keeper writes a letter that the seagull brings back... Hmm, this is beautiful but supernatural-lite and ambiguous.\n\nBut wait — the prompt says \"毎晩その灯台に手紙を届けに来るカモメ\" — a seagull that comes to deliver letters to the lighthouse every night. This works with either design. The daughter design is more grounded and human. Let me go with the daughter design.\n\nNow let me write the story. I'll aim",
+   "loop": true
+  },
+  {
+   "variant": "opencode_t1",
+   "extra": {
+    "temperature": 1.0,
+    "repeat_penalty": 1.0
+   },
+   "seed": 3,
+   "seconds": 12.6,
+   "genTokens": 305,
+   "genTokPerSec": 51.58317065121207,
+   "promptTokens": 11020,
+   "content": {
+    "chars": 228,
+    "sentences": 1,
+    "maxSentenceRepeat": 1,
+    "topSentenceHead": "{\"name\": \"shell\", \"arguments\":",
+    "distinctSentenceRatio": 1.0,
+    "tailRepeatChars": 0,
+    "loop": false
+   },
+   "reasoning": {
+    "chars": 934,
+    "sentences": 4,
+    "maxSentenceRepeat": 1,
+    "topSentenceHead": "The user asks in Japanese to w",
+    "distinctSentenceRatio": 1.0,
+    "tailRepeatChars": 0,
+    "loop": false
+   },
+   "contentTail": "{\"name\": \"shell\", \"arguments\": \"{\"}{\"arguments\": \"\\\"\"}{\"arguments\": \"command\"}{\"arguments\": \"\\\"\"}{\"arguments\": \":\"}{\"arguments\": \"\\\"\"}{\"arguments\": \"ls\"}{\"arguments\": \" -\"}{\"arguments\": \"la\"}{\"arguments\": \"\\\"\"}{\"arguments\": \"}\"}",
+   "reasoningTail": "cratchpad capproj directory. This seems like a task where I might need to write a story. Let me check the environment first - maybe there's a project setup. The working directory is `%USERPROFILE%\\AppData\\Local\\Temp\\<作業フォルダ>\\capproj`.\n\nThe task doesn't seem to require code. Just writing a story in Japanese. I should write it directly. But wait - the environment mentions \"capproj\" - maybe this is a writing project. Let me look around first to see what's there.\n\nActually, let me check the directory contents first.",
+   "loop": false
+  }
+ ],
+ "summary": {
+  "opencode_t1": "2/3"
+ }
+}

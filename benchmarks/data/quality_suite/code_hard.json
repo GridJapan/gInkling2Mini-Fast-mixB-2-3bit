@@ -1,0 +1,26 @@
+{
+  "note": "code.json より難しめの Python 10 問（自作・2026-11-28。code.json が両方のモデルでほぼ満点になりそうだったので足した）。採点は code.json と同じ",
+  "instruction": "次の Python の関数（またはクラス）を書いてください。標準ライブラリだけを使い、定義を 1 つの ```python コードブロックにまとめてください（使い方の例やテストは書かなくてよい）。\n\n",
+  "problems": [
+    {"id": "h01_eval_expr", "prompt": "eval_expr(s: str) -> float: 0 以上の整数、+ - * /、かっこ、空白からなる数式の値を、ふつうの優先順位（* / が先、同じ優先順位は左から）で計算して返す。/ はふつうの割り算（小数になる）。eval・exec・ast などの Python の式の解析は使わないこと。",
+     "tests": ["assert abs(eval_expr('2*(3+4)-5/2') - 11.5) < 1e-9", "assert abs(eval_expr('10 - 2 - 3') - 5) < 1e-9", "assert abs(eval_expr('2*3+4*5') - 26) < 1e-9", "assert abs(eval_expr('((1+2))*(3)') - 9) < 1e-9", "assert abs(eval_expr('8/4/2') - 1) < 1e-9", "assert abs(eval_expr(' 42 ') - 42) < 1e-9", "import builtins as _b; _e=_b.eval; _b.eval=None; r=eval_expr('1+1'); _b.eval=_e; assert abs(r-2)<1e-9"]},
+    {"id": "h02_lru", "prompt": "class LRUCache: LRUCache(capacity: int) で作り、get(key) は値（無ければ -1）を返し、put(key, value) は値を入れる。入れたときに容量を超えたら、最も長く使われていない（get も put も「使った」に数える）ものを 1 つ捨てる。",
+     "tests": ["c=LRUCache(2); c.put(1,1); c.put(2,2); assert c.get(1)==1; c.put(3,3); assert c.get(2)==-1; c.put(4,4); assert c.get(1)==-1; assert c.get(3)==3; assert c.get(4)==4", "c=LRUCache(1); c.put(1,1); c.put(1,5); assert c.get(1)==5; c.put(2,2); assert c.get(1)==-1", "c=LRUCache(2); c.put(1,1); c.put(2,2); c.put(1,10); c.put(3,3); assert c.get(2)==-1 and c.get(1)==10"]},
+    {"id": "h03_topo", "prompt": "topo_sort(n: int, edges: list[tuple[int,int]]) -> list[int]: 頂点 0〜n-1 と有向辺 (u, v)（u を v より前に置く）について、トポロジカル順のうち辞書順で最も小さいものを返す。閉路があれば [] を返す。",
+     "tests": ["assert topo_sort(4, [(1,0),(2,0),(3,1)]) == [2,3,1,0]", "assert topo_sort(3, []) == [0,1,2]", "assert topo_sort(2, [(0,1),(1,0)]) == []", "assert topo_sort(5, [(4,0),(3,0),(0,1),(2,1)]) == [2,3,4,0,1]"]},
+    {"id": "h04_coins", "prompt": "min_coins(coins: list[int], amount: int) -> int: 硬貨の種類（それぞれ何枚でも使える）で amount ちょうどを作る最少の枚数を返す。作れなければ -1。amount が 0 なら 0。",
+     "tests": ["assert min_coins([1,2,5], 11) == 3", "assert min_coins([2], 3) == -1", "assert min_coins([1], 0) == 0", "assert min_coins([1,3,4], 6) == 2", "assert min_coins([186,419,83,408], 6249) == 20"]},
+    {"id": "h05_longest_pal", "prompt": "longest_palindrome(s: str) -> str: s の中の、連続した部分文字列で最も長い回文を返す。同じ長さが複数あるときは、いちばん左のもの。空文字列には '' を返す。",
+     "tests": ["assert longest_palindrome('babad') == 'bab'", "assert longest_palindrome('cbbd') == 'bb'", "assert longest_palindrome('a') == 'a'", "assert longest_palindrome('') == ''", "assert longest_palindrome('forgeeksskeegfor') == 'geeksskeeg'", "assert longest_palindrome('abcd') == 'a'"]},
+    {"id": "h06_word_break", "prompt": "word_break(s: str, words: list[str]) -> bool: s を、words の語（何度使ってもよい）を空白なしでつなげたものに分けられるなら True。",
+     "tests": ["assert word_break('leetcode', ['leet','code']) is True", "assert word_break('applepenapple', ['apple','pen']) is True", "assert word_break('catsandog', ['cats','dog','sand','and','cat']) is False", "assert word_break('', ['a']) is True", "assert word_break('a'*30+'b', ['a','aa','aaa']) is False"]},
+    {"id": "h07_dijkstra", "prompt": "shortest_paths(n: int, edges: list[tuple[int,int,int]], src: int) -> list[int]: 頂点 0〜n-1 の有向グラフ（辺は (u, v, 重み)。重みは 0 以上）で、src から各頂点への最短距離のリストを返す。届かない頂点は -1。",
+     "tests": ["assert shortest_paths(4, [(0,1,4),(0,2,1),(2,1,2),(1,3,1)], 0) == [0,3,1,4]", "assert shortest_paths(3, [(0,1,5)], 0) == [0,5,-1]", "assert shortest_paths(2, [(1,0,1)], 1) == [1,0]", "assert shortest_paths(3, [(0,1,0),(1,2,0)], 0) == [0,0,0]"]},
+    {"id": "h08_next_perm", "prompt": "next_permutation(a: list[int]) -> list[int]: a の要素の並べ方のうち、辞書順で次に大きい並びを新しいリストで返す。a が最も大きい並びなら、最も小さい並び（小さい順）を返す。",
+     "tests": ["assert next_permutation([1,2,3]) == [1,3,2]", "assert next_permutation([3,2,1]) == [1,2,3]", "assert next_permutation([1,1,5]) == [1,5,1]", "assert next_permutation([1,3,2]) == [2,1,3]", "assert next_permutation([5]) == [5]"]},
+    {"id": "h09_decode", "prompt": "decode_string(s: str) -> str: 「k[文字列]」を文字列の k 回の繰り返しに展開する（入れ子あり。k は 1 桁以上の正の整数。かっこの外の英字はそのまま）。例: '3[a2[c]]' → 'accaccacc'。",
+     "tests": ["assert decode_string('3[a]2[bc]') == 'aaabcbc'", "assert decode_string('3[a2[c]]') == 'accaccacc'", "assert decode_string('2[abc]3[cd]ef') == 'abcabccdcdcdef'", "assert decode_string('10[x]') == 'x'*10", "assert decode_string('ab') == 'ab'"]},
+    {"id": "h10_islands", "prompt": "count_islands(grid: list[str]) -> int: '1'（陸）と '0'（海）からなる長方形の地図（各行が文字列）で、上下左右につながった陸のかたまりの数を返す。",
+     "tests": ["assert count_islands(['11000','11000','00100','00011']) == 3", "assert count_islands(['111','010','111']) == 1", "assert count_islands([]) == 0", "assert count_islands(['101','010','101']) == 5"]}
+  ]
+}

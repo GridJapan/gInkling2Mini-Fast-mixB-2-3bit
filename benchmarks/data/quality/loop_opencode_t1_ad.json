@@ -1,0 +1,122 @@
+{
+ "date": "2026-11-28 12:22",
+ "label": "inkling2 64K",
+ "base": "http://127.0.0.1:8230/v1",
+ "template": true,
+ "templateSampling": {
+  "temperature": null,
+  "top_p": null,
+  "top_k": null,
+  "min_p": null,
+  "repeat_penalty": null,
+  "presence_penalty": null,
+  "frequency_penalty": null
+ },
+ "systemChars": 19362,
+ "tools": 12,
+ "prompt": "灯台守の老人と、毎晩その灯台に手紙を届けに来るカモメの物語を書いてください。季節が一巡りする一年の出来事を、章に分けて、できるだけ長く（6,000 字くらい）書いてください。",
+ "runs": [
+  {
+   "variant": "opencode_t1",
+   "extra": {
+    "temperature": 1.0,
+    "repeat_penalty": 1.0
+   },
+   "seed": 1,
+   "seconds": 351.9,
+   "genTokens": 16384,
+   "genTokPerSec": 50.03839086577473,
+   "promptTokens": 11020,
+   "content": {
+    "chars": 0,
+    "sentences": 0,
+    "maxSentenceRepeat": 0,
+    "topSentenceHead": "",
+    "distinctSentenceRatio": null,
+    "tailRepeatChars": 0,
+    "loop": false
+   },
+   "reasoning": {
+    "chars": 52258,
+    "sentences": 882,
+    "maxSentenceRepeat": 306,
+    "topSentenceHead": "Let me draft the story now.",
+    "distinctSentenceRatio": 0.237,
+    "tailRepeatChars": 3900,
+    "loop": true
+   },
+   "contentTail": "",
+   "reasoningTail": "the write tool.\n\nLet me draft the story now.\n\n---\n\nOK let me draft the story now. I'll write it in the write tool.\n\nLet me draft the story now.\n\n---\n\nLet me draft the story now. I'll write it in the write tool.\n\nLet me draft the story now.\n\n---\n\nOK let me draft the story now. I'll write it in the write tool.\n\nLet me draft the story now.\n\n---\n\nLet me draft the story now. I'll write it in the write tool.\n\nLet me draft the story now.\n\n---\n\nOK let me draft the story now. I'll write it in the write tool.\n\nLet me draft the story now.\n\n---\n\nLet me draft the story now. I'll write it in the write tool.",
+   "loop": true
+  },
+  {
+   "variant": "opencode_t1",
+   "extra": {
+    "temperature": 1.0,
+    "repeat_penalty": 1.0
+   },
+   "seed": 2,
+   "seconds": 351.2,
+   "genTokens": 16384,
+   "genTokPerSec": 50.10249098649062,
+   "promptTokens": 11020,
+   "content": {
+    "chars": 0,
+    "sentences": 0,
+    "maxSentenceRepeat": 0,
+    "topSentenceHead": "",
+    "distinctSentenceRatio": null,
+    "tailRepeatChars": 0,
+    "loop": false
+   },
+   "reasoning": {
+    "chars": 58658,
+    "sentences": 485,
+    "maxSentenceRepeat": 37,
+    "topSentenceHead": "- Chapters 1-12 (one per month",
+    "distinctSentenceRatio": 0.289,
+    "tailRepeatChars": 0,
+    "loop": true
+   },
+   "contentTail": "",
+   "reasoningTail": " the directory first.\n\nActually, let me just write the story. Let me write it now.\n\nLet me think of the emotional core: The keeper has lost someone to the sea (his wife). Each night the seagull delivers a letter - and the letters are the sea's voice, or the wife's letters. The keeper reads them and keeps them. At the end, the keeper writes a letter and leaves it with the seagull.\n\nOK, let me write the story. Let me aim for ~6000 Japanese characters.\n\nLet me now write the story. Let me structure it:\n\n- Prologue: The lighthouse and the keeper.\n- Chapters 1-12 (one per month): January to December",
+   "loop": true
+  },
+  {
+   "variant": "opencode_t1",
+   "extra": {
+    "temperature": 1.0,
+    "repeat_penalty": 1.0
+   },
+   "seed": 3,
+   "seconds": 351.3,
+   "genTokens": 16384,
+   "genTokPerSec": 50.098654412158034,
+   "promptTokens": 11020,
+   "content": {
+    "chars": 0,
+    "sentences": 0,
+    "maxSentenceRepeat": 0,
+    "topSentenceHead": "",
+    "distinctSentenceRatio": null,
+    "tailRepeatChars": 0,
+    "loop": false
+   },
+   "reasoning": {
+    "chars": 58024,
+    "sentences": 455,
+    "maxSentenceRepeat": 46,
+    "topSentenceHead": "OK, let me just write it. I'll",
+    "distinctSentenceRatio": 0.345,
+    "tailRepeatChars": 0,
+    "loop": true
+   },
+   "contentTail": "",
+   "reasoningTail": "ll aim for ~6,000 characters. Let me plan the structure:\n\n- 序章 (Prologue): The keeper is old. The island is rocky. The keeper tends the lighthouse alone.\n- 第一章 (Spring): The gull comes each evening. The keeper reads the letter.\n- 第二章 (Summer): The keeper wonders who wrote the letter. He tries to find the sender.\n- 第三章 (Autumn): The gull grows... hmm.\n- 第四章 (Winter): The gull stops coming. The keeper realizes the letter is not from the gull — it is from him.\n\nOK, let me just write it. I'll commit to: the letters are from the keeper's late wife, delivered by the gull. The gull is a small, stray ",
+   "loop": true
+  }
+ ],
+ "summary": {
+  "opencode_t1": "3/3"
+ }
+}

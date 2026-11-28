@@ -1,0 +1,275 @@
+{
+  "date": "2026-11-28 10:37",
+  "host": "Windows-11-10.0.26200-SP0",
+  "base": "http://127.0.0.1:8232/v1",
+  "model": "inkling2_mixb",
+  "runs": 3,
+  "vramAfterLoadMiB": 11532,
+  "serverRamAfterLoadMiB": 4535,
+  "cases": {
+    "short": {
+      "runs": [
+        {
+          "ttftSeconds": 0.5877664000727236,
+          "totalSeconds": 11.656685299938545,
+          "genTokPerSec": 45.87121785749456,
+          "genTokens": 512,
+          "prefillTokPerSec": 90.58481556931551,
+          "promptTokens": 45,
+          "contentHead": "",
+          "reasoningChars": 1188
+        },
+        {
+          "ttftSeconds": 0.5485755000263453,
+          "totalSeconds": 11.669227799866349,
+          "genTokPerSec": 45.60918338676123,
+          "genTokens": 512,
+          "prefillTokPerSec": 100.13596238448204,
+          "promptTokens": 45,
+          "contentHead": "",
+          "reasoningChars": 1188
+        },
+        {
+          "ttftSeconds": 0.5275626999791712,
+          "totalSeconds": 11.548307599965483,
+          "genTokPerSec": 46.063910926999704,
+          "genTokens": 512,
+          "prefillTokPerSec": 100.11858490167243,
+          "promptTokens": 45,
+          "contentHead": "",
+          "reasoningChars": 1188
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 45.85,
+        "min": 45.61,
+        "max": 46.06,
+        "n": 3
+      },
+      "prefillTokPerSec": {
+        "mean": 96.95,
+        "min": 90.58,
+        "max": 100.14,
+        "n": 3
+      },
+      "promptTokens": {
+        "mean": 45.0,
+        "min": 45.0,
+        "max": 45.0,
+        "n": 3
+      },
+      "ttftSeconds": {
+        "mean": 0.55,
+        "min": 0.53,
+        "max": 0.59,
+        "n": 3
+      },
+      "totalSeconds": {
+        "mean": 11.62,
+        "min": 11.55,
+        "max": 11.67,
+        "n": 3
+      }
+    },
+    "long": {
+      "runs": [
+        {
+          "ttftSeconds": 23.618508899817243,
+          "totalSeconds": 26.416017699986696,
+          "genTokPerSec": 44.08574156035755,
+          "genTokens": 128,
+          "prefillTokPerSec": 146.67371086275628,
+          "promptTokens": 3447,
+          "contentHead": "",
+          "reasoningChars": 613
+        },
+        {
+          "ttftSeconds": 23.53387099993415,
+          "totalSeconds": 26.32840510015376,
+          "genTokPerSec": 44.2978391374548,
+          "genTokens": 128,
+          "prefillTokPerSec": 147.0087493875702,
+          "promptTokens": 3447,
+          "contentHead": "",
+          "reasoningChars": 613
+        },
+        {
+          "ttftSeconds": 23.496778999920934,
+          "totalSeconds": 26.283366299932823,
+          "genTokPerSec": 44.408622266203466,
+          "genTokens": 128,
+          "prefillTokPerSec": 147.24726429576785,
+          "promptTokens": 3447,
+          "contentHead": "",
+          "reasoningChars": 613
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 44.26,
+        "min": 44.09,
+        "max": 44.41,
+        "n": 3
+      },
+      "prefillTokPerSec": {
+        "mean": 146.98,
+        "min": 146.67,
+        "max": 147.25,
+        "n": 3
+      },
+      "promptTokens": {
+        "mean": 3447.0,
+        "min": 3447.0,
+        "max": 3447.0,
+        "n": 3
+      },
+      "ttftSeconds": {
+        "mean": 23.55,
+        "min": 23.5,
+        "max": 23.62,
+        "n": 3
+      },
+      "totalSeconds": {
+        "mean": 26.34,
+        "min": 26.28,
+        "max": 26.42,
+        "n": 3
+      }
+    },
+    "long30k": {
+      "runs": [
+        {
+          "ttftSeconds": 197.99017339991406,
+          "totalSeconds": 201.15999079984613,
+          "genTokPerSec": 39.16867418972504,
+          "genTokens": 128,
+          "prefillTokPerSec": 149.76438710950367,
+          "promptTokens": 29627,
+          "contentHead": "",
+          "reasoningChars": 542
+        },
+        {
+          "ttftSeconds": 199.70302110002376,
+          "totalSeconds": 202.86904389993288,
+          "genTokPerSec": 39.02606910687151,
+          "genTokens": 128,
+          "prefillTokPerSec": 148.50255644993086,
+          "promptTokens": 29627,
+          "contentHead": "",
+          "reasoningChars": 542
+        },
+        {
+          "ttftSeconds": 202.02048170007765,
+          "totalSeconds": 205.1706811999902,
+          "genTokPerSec": 39.41303746038524,
+          "genTokens": 128,
+          "prefillTokPerSec": 146.76504880347795,
+          "promptTokens": 29627,
+          "contentHead": "",
+          "reasoningChars": 542
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 39.2,
+        "min": 39.03,
+        "max": 39.41,
+        "n": 3
+      },
+      "prefillTokPerSec": {
+        "mean": 148.34,
+        "min": 146.77,
+        "max": 149.76,
+        "n": 3
+      },
+      "promptTokens": {
+        "mean": 29627.0,
+        "min": 29627.0,
+        "max": 29627.0,
+        "n": 3
+      },
+      "ttftSeconds": {
+        "mean": 199.9,
+        "min": 197.99,
+        "max": 202.02,
+        "n": 3
+      },
+      "totalSeconds": {
+        "mean": 203.07,
+        "min": 201.16,
+        "max": 205.17,
+        "n": 3
+      }
+    },
+    "image": {
+      "runs": [
+        {
+          "ttftSeconds": 1.379778000060469,
+          "totalSeconds": 6.771471300162375,
+          "genTokPerSec": 46.9233379385676,
+          "genTokens": 256,
+          "prefillTokPerSec": 76.36952557092445,
+          "promptTokens": 92,
+          "contentHead": "上半分が青、下半分が白の長方形で、境界に赤い円、左下の白部分に緑の正方形が描かれています。",
+          "reasoningChars": 487
+        },
+        {
+          "ttftSeconds": 1.2875958001241088,
+          "totalSeconds": 6.690780899953097,
+          "genTokPerSec": 46.81524172086219,
+          "genTokens": 256,
+          "prefillTokPerSec": 75.96374877797447,
+          "promptTokens": 92,
+          "contentHead": "上半分が青、下半分が白の長方形で、境界に赤い円、左下の白部分に緑の正方形が描かれています。",
+          "reasoningChars": 487
+        },
+        {
+          "ttftSeconds": 1.2350266999565065,
+          "totalSeconds": 6.622566099977121,
+          "genTokPerSec": 46.94424275806816,
+          "genTokens": 256,
+          "prefillTokPerSec": 77.66839478845071,
+          "promptTokens": 92,
+          "contentHead": "上半分が青、下半分が白の長方形で、境界に赤い円、左下の白部分に緑の正方形が描かれています。",
+          "reasoningChars": 487
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 46.89,
+        "min": 46.82,
+        "max": 46.94,
+        "n": 3
+      },
+      "prefillTokPerSec": {
+        "mean": 76.67,
+        "min": 75.96,
+        "max": 77.67,
+        "n": 3
+      },
+      "promptTokens": {
+        "mean": 92.0,
+        "min": 92.0,
+        "max": 92.0,
+        "n": 3
+      },
+      "ttftSeconds": {
+        "mean": 1.3,
+        "min": 1.24,
+        "max": 1.38,
+        "n": 3
+      },
+      "totalSeconds": {
+        "mean": 6.69,
+        "min": 6.62,
+        "max": 6.77,
+        "n": 3
+      }
+    }
+  },
+  "vramPeakMiB": 11686,
+  "serverRamPeakMiB": 5161,
+  "loadSeconds": [
+    12.6,
+    11.6,
+    11.6
+  ],
+  "contextSize": 262144
+}

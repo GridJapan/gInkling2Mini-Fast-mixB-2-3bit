@@ -1,0 +1,17 @@
+{
+  "note": "画像の読み取り 6 問（自作・2026-11-28。PNG は tools/make_quality_images.py で作った）。採点: 本文を NFKC・小文字にし、all の各組について、組の中の語のどれか 1 つが入っていれば満たす。none の語が入っていれば不正解",
+  "problems": [
+    {"id": "i01", "file": "images/i01_three_red_circles.png", "prompt": "この画像の図形について、色・形・個数を「色: 〇 / 形: 〇 / 個数: 〇」の形で 1 行で答えてください。",
+     "all": [["赤"], ["円", "丸"], ["3", "三"]]},
+    {"id": "i02", "file": "images/i02_blue_triangle_yellow_square.png", "prompt": "この画像の三角形は何色ですか？色の名前だけを答えてください。",
+     "all": [["青"]], "none": ["黄"]},
+    {"id": "i03", "file": "images/i03_text_hello_2026.png", "prompt": "画像に書かれている文字を、そのまま書き写してください。書き写した文字だけを答えてください。",
+     "all": [["hello 2026"]]},
+    {"id": "i04", "file": "images/i04_five_green_two_red_squares.png", "prompt": "この画像に緑色の四角形はいくつありますか？数字だけを答えてください。",
+     "all": [["5", "五"]], "none": ["7", "七"]},
+    {"id": "i05", "file": "images/i05_text_tokyo_station.png", "prompt": "画像に書かれている文字を、そのまま書き写してください。書き写した文字だけを答えてください。",
+     "all": [["東京駅"]]},
+    {"id": "i06", "file": "images/i06_math_7_plus_5.png", "prompt": "画像の計算の答えを、数字だけで答えてください。",
+     "all": [["12", "十二"]]}
+  ]
+}

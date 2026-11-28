@@ -1,0 +1,263 @@
+{
+  "date": "2026-11-27 21:39",
+  "host": "Windows-11-10.0.26200-SP0",
+  "base": "http://127.0.0.1:8230/v1",
+  "model": "inkling2",
+  "runs": 5,
+  "vramAfterLoadMiB": 11906,
+  "cases": {
+    "short": {
+      "runs": [
+        {
+          "ttftSeconds": 0.287445800146088,
+          "totalSeconds": 9.022215200122446,
+          "genTokPerSec": 58.04485833874025,
+          "genTokens": 512,
+          "prefillTokPerSec": 212.0271206245848,
+          "promptTokens": 45,
+          "contentHead": "日本の四季は、温暖な気候と季節風・台風などの影響で、春・夏・秋・冬がはっきり分かれます",
+          "reasoningChars": 1169
+        },
+        {
+          "ttftSeconds": 0.3136731998529285,
+          "totalSeconds": 9.082009399775416,
+          "genTokPerSec": 57.82025120919004,
+          "genTokens": 512,
+          "prefillTokPerSec": 221.122614946906,
+          "promptTokens": 45,
+          "contentHead": "日本の四季は、温暖な気候と季節風・台風などの影響で、春・夏・秋・冬がはっきり分かれます",
+          "reasoningChars": 1169
+        },
+        {
+          "ttftSeconds": 0.2925722000654787,
+          "totalSeconds": 9.065209100022912,
+          "genTokPerSec": 57.791988650603436,
+          "genTokens": 512,
+          "prefillTokPerSec": 220.76246449403698,
+          "promptTokens": 45,
+          "contentHead": "日本の四季は、温暖な気候と季節風・台風などの影響で、春・夏・秋・冬がはっきり分かれます",
+          "reasoningChars": 1169
+        },
+        {
+          "ttftSeconds": 0.30630340008065104,
+          "totalSeconds": 9.069566700141877,
+          "genTokPerSec": 57.86164205678548,
+          "genTokens": 512,
+          "prefillTokPerSec": 222.22661188369153,
+          "promptTokens": 45,
+          "contentHead": "日本の四季は、温暖な気候と季節風・台風などの影響で、春・夏・秋・冬がはっきり分かれます",
+          "reasoningChars": 1169
+        },
+        {
+          "ttftSeconds": 0.3172670998610556,
+          "totalSeconds": 9.084080299828202,
+          "genTokPerSec": 57.83085843288786,
+          "genTokens": 512,
+          "prefillTokPerSec": 221.42509189141313,
+          "promptTokens": 45,
+          "contentHead": "日本の四季は、温暖な気候と季節風・台風などの影響で、春・夏・秋・冬がはっきり分かれます",
+          "reasoningChars": 1169
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 57.87,
+        "min": 57.79,
+        "max": 58.04,
+        "n": 5
+      },
+      "prefillTokPerSec": {
+        "mean": 219.51,
+        "min": 212.03,
+        "max": 222.23,
+        "n": 5
+      },
+      "promptTokens": {
+        "mean": 45.0,
+        "min": 45.0,
+        "max": 45.0,
+        "n": 5
+      },
+      "ttftSeconds": {
+        "mean": 0.3,
+        "min": 0.29,
+        "max": 0.32,
+        "n": 5
+      },
+      "totalSeconds": {
+        "mean": 9.06,
+        "min": 9.02,
+        "max": 9.08,
+        "n": 5
+      }
+    },
+    "long": {
+      "runs": [
+        {
+          "ttftSeconds": 3.823740200139582,
+          "totalSeconds": 6.066132000181824,
+          "genTokPerSec": 54.787169103832895,
+          "genTokens": 128,
+          "prefillTokPerSec": 928.4370824288904,
+          "promptTokens": 3447,
+          "contentHead": "",
+          "reasoningChars": 535
+        },
+        {
+          "ttftSeconds": 3.801522299880162,
+          "totalSeconds": 6.042577699990943,
+          "genTokPerSec": 54.93935041788514,
+          "genTokens": 128,
+          "prefillTokPerSec": 932.6048896417547,
+          "promptTokens": 3447,
+          "contentHead": "",
+          "reasoningChars": 535
+        },
+        {
+          "ttftSeconds": 3.815880100009963,
+          "totalSeconds": 6.058136499952525,
+          "genTokPerSec": 54.93245902773873,
+          "genTokens": 128,
+          "prefillTokPerSec": 924.8948861120875,
+          "promptTokens": 3447,
+          "contentHead": "",
+          "reasoningChars": 535
+        },
+        {
+          "ttftSeconds": 3.8340412999968976,
+          "totalSeconds": 6.078358399914578,
+          "genTokPerSec": 54.90545669450993,
+          "genTokens": 128,
+          "prefillTokPerSec": 925.748125071338,
+          "promptTokens": 3447,
+          "contentHead": "",
+          "reasoningChars": 535
+        },
+        {
+          "ttftSeconds": 3.8404779001139104,
+          "totalSeconds": 6.0853504000697285,
+          "genTokPerSec": 54.84388063207788,
+          "genTokens": 128,
+          "prefillTokPerSec": 925.0872552926826,
+          "promptTokens": 3447,
+          "contentHead": "",
+          "reasoningChars": 535
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 54.88,
+        "min": 54.79,
+        "max": 54.94,
+        "n": 5
+      },
+      "prefillTokPerSec": {
+        "mean": 927.35,
+        "min": 924.89,
+        "max": 932.6,
+        "n": 5
+      },
+      "promptTokens": {
+        "mean": 3447.0,
+        "min": 3447.0,
+        "max": 3447.0,
+        "n": 5
+      },
+      "ttftSeconds": {
+        "mean": 3.82,
+        "min": 3.8,
+        "max": 3.84,
+        "n": 5
+      },
+      "totalSeconds": {
+        "mean": 6.07,
+        "min": 6.04,
+        "max": 6.09,
+        "n": 5
+      }
+    },
+    "image": {
+      "runs": [
+        {
+          "ttftSeconds": 0.4563991001341492,
+          "totalSeconds": 4.807715100003406,
+          "genTokPerSec": 58.1345644182269,
+          "genTokens": 256,
+          "prefillTokPerSec": 237.58796565304408,
+          "promptTokens": 92,
+          "contentHead": "",
+          "reasoningChars": 806
+        },
+        {
+          "ttftSeconds": 0.44921349990181625,
+          "totalSeconds": 4.801205999916419,
+          "genTokPerSec": 58.11923423008652,
+          "genTokens": 256,
+          "prefillTokPerSec": 252.92096219931273,
+          "promptTokens": 92,
+          "contentHead": "",
+          "reasoningChars": 806
+        },
+        {
+          "ttftSeconds": 0.3630329999141395,
+          "totalSeconds": 4.808570699999109,
+          "genTokPerSec": 56.882884832234524,
+          "genTokens": 256,
+          "prefillTokPerSec": 285.2969724409327,
+          "promptTokens": 92,
+          "contentHead": "",
+          "reasoningChars": 806
+        },
+        {
+          "ttftSeconds": 0.4105869000777602,
+          "totalSeconds": 4.847739400109276,
+          "genTokPerSec": 57.00046136844025,
+          "genTokens": 256,
+          "prefillTokPerSec": 276.78995854167795,
+          "promptTokens": 92,
+          "contentHead": "",
+          "reasoningChars": 806
+        },
+        {
+          "ttftSeconds": 0.41894569993019104,
+          "totalSeconds": 4.83402489987202,
+          "genTokPerSec": 57.296314970650805,
+          "genTokens": 256,
+          "prefillTokPerSec": 279.11774521404084,
+          "promptTokens": 92,
+          "contentHead": "",
+          "reasoningChars": 806
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 57.49,
+        "min": 56.88,
+        "max": 58.13,
+        "n": 5
+      },
+      "prefillTokPerSec": {
+        "mean": 266.34,
+        "min": 237.59,
+        "max": 285.3,
+        "n": 5
+      },
+      "promptTokens": {
+        "mean": 92.0,
+        "min": 92.0,
+        "max": 92.0,
+        "n": 5
+      },
+      "ttftSeconds": {
+        "mean": 0.42,
+        "min": 0.36,
+        "max": 0.46,
+        "n": 5
+      },
+      "totalSeconds": {
+        "mean": 4.82,
+        "min": 4.8,
+        "max": 4.85,
+        "n": 5
+      }
+    }
+  },
+  "vramPeakMiB": 11932
+}

@@ -1,0 +1,1617 @@
+{
+ "date": "2026-11-28",
+ "note": "Inkling 2 Mini AD-IQ2_M・文脈 262,144・llama.cpp b12680 CUDA・RTX 4070 SUPER 12GB。llama-server をポート 8331 で直接起動して tools/openai_compat_bench.py で測った（cache_prompt=false・temperature 0）",
+ "variants": {
+  "A32": {
+   "label": "(A) -nkvo・-ub 32・専門家は全部 GPU",
+   "bench": {
+    "date": "2026-11-27 22:35",
+    "host": "Windows-11-10.0.26200-SP0",
+    "base": "http://127.0.0.1:8331/v1",
+    "model": "inkling2",
+    "runs": 3,
+    "vramAfterLoadMiB": 11710,
+    "cases": {
+     "short": {
+      "runs": [
+       {
+        "ttftSeconds": 0.8084424000699073,
+        "totalSeconds": 24.59670910006389,
+        "genTokPerSec": 21.31014344895956,
+        "genTokens": 512,
+        "prefillTokPerSec": 73.90206170329472,
+        "promptTokens": 45,
+        "contentHead": "",
+        "reasoningChars": 1238
+       },
+       {
+        "ttftSeconds": 0.7971111999358982,
+        "totalSeconds": 24.728901599999517,
+        "genTokPerSec": 21.17206215885427,
+        "genTokens": 512,
+        "prefillTokPerSec": 81.70839544684506,
+        "promptTokens": 45,
+        "contentHead": "",
+        "reasoningChars": 1238
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 21.24,
+       "min": 21.17,
+       "max": 21.31,
+       "n": 2
+      },
+      "prefillTokPerSec": {
+       "mean": 77.81,
+       "min": 73.9,
+       "max": 81.71,
+       "n": 2
+      },
+      "promptTokens": {
+       "mean": 45.0,
+       "min": 45.0,
+       "max": 45.0,
+       "n": 2
+      },
+      "ttftSeconds": {
+       "mean": 0.8,
+       "min": 0.8,
+       "max": 0.81,
+       "n": 2
+      },
+      "totalSeconds": {
+       "mean": 24.66,
+       "min": 24.6,
+       "max": 24.73,
+       "n": 2
+      }
+     },
+     "long": {
+      "runs": [
+       {
+        "ttftSeconds": 13.162260700017214,
+        "totalSeconds": 21.140482800081372,
+        "genTokPerSec": 15.396107912411422,
+        "genTokens": 128,
+        "prefillTokPerSec": 267.50480181595947,
+        "promptTokens": 3447,
+        "contentHead": "",
+        "reasoningChars": 530
+       },
+       {
+        "ttftSeconds": 13.043849700130522,
+        "totalSeconds": 20.842092900071293,
+        "genTokPerSec": 15.81539572735254,
+        "genTokens": 128,
+        "prefillTokPerSec": 269.3766778408103,
+        "promptTokens": 3447,
+        "contentHead": "",
+        "reasoningChars": 530
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 15.61,
+       "min": 15.4,
+       "max": 15.82,
+       "n": 2
+      },
+      "prefillTokPerSec": {
+       "mean": 268.44,
+       "min": 267.5,
+       "max": 269.38,
+       "n": 2
+      },
+      "promptTokens": {
+       "mean": 3447.0,
+       "min": 3447.0,
+       "max": 3447.0,
+       "n": 2
+      },
+      "ttftSeconds": {
+       "mean": 13.1,
+       "min": 13.04,
+       "max": 13.16,
+       "n": 2
+      },
+      "totalSeconds": {
+       "mean": 20.99,
+       "min": 20.84,
+       "max": 21.14,
+       "n": 2
+      }
+     },
+     "long30k": {
+      "runs": [
+       {
+        "ttftSeconds": 151.7279133000411,
+        "totalSeconds": 166.26596800005063,
+        "genTokPerSec": 8.522177860670311,
+        "genTokens": 128,
+        "prefillTokPerSec": 195.7951810184506,
+        "promptTokens": 29627,
+        "contentHead": "",
+        "reasoningChars": 534
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 8.52,
+       "min": 8.52,
+       "max": 8.52,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 195.8,
+       "min": 195.8,
+       "max": 195.8,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 29627.0,
+       "min": 29627.0,
+       "max": 29627.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 151.73,
+       "min": 151.73,
+       "max": 151.73,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 166.27,
+       "min": 166.27,
+       "max": 166.27,
+       "n": 1
+      }
+     },
+     "long100k": {
+      "runs": [
+       {
+        "ttftSeconds": 922.021503899945,
+        "totalSeconds": 952.4128583001439,
+        "genTokPerSec": 4.096764546328648,
+        "genTokens": 128,
+        "prefillTokPerSec": 107.26035622445451,
+        "promptTokens": 98817,
+        "contentHead": "",
+        "reasoningChars": 240
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 4.1,
+       "min": 4.1,
+       "max": 4.1,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 107.26,
+       "min": 107.26,
+       "max": 107.26,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 98817.0,
+       "min": 98817.0,
+       "max": 98817.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 922.02,
+       "min": 922.02,
+       "max": 922.02,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 952.41,
+       "min": 952.41,
+       "max": 952.41,
+       "n": 1
+      }
+     }
+    },
+    "vramPeakMiB": 11854
+   },
+   "resultAtLoad": {
+    "name": "A_ub32",
+    "cmd": "-m %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf --mmproj %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\mmproj-Inkling-2-Mini-Uncensored-F16.gguf --alias inkling2 --jinja -c 262144 -np 1 -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 32 -lm none --host 127.0.0.1 --port 8331 -nkvo -lv 4",
+    "vramBeforeMiB": 567,
+    "ramFreeBeforeMiB": 16843,
+    "startSeconds": 7.2,
+    "started": true,
+    "vramLoadedMiB": 11617,
+    "memLoaded": {
+     "wsMiB": 5440,
+     "peakWsMiB": 5454,
+     "privateMiB": 17198
+    },
+    "gpuProcLoaded": {
+     "dedicatedMiB": 11049,
+     "sharedMiB": 378
+    },
+    "ramFreeLoadedMiB": 11312,
+    "exitCode": 1
+   }
+  },
+  "B32noop_n11": {
+   "label": "(B) KV q8_0 を GPU・-ub 32・--no-op-offload・専門家 GPU 11 層",
+   "result": {
+    "name": "B32noop_n11",
+    "cmd": "-m %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf --mmproj %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\mmproj-Inkling-2-Mini-Uncensored-F16.gguf --alias inkling2 --jinja -c 262144 -np 1 -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 32 -lm none --host 127.0.0.1 --port 8331 --no-op-offload -ot blk\\.(0|1|2|3|4|5|17|18|19|20|21|22|23)\\.ffn_.*_exps\\.weight=CPU",
+    "vramBeforeMiB": 511,
+    "ramFreeBeforeMiB": 15593,
+    "startSeconds": 4.1,
+    "started": true,
+    "vramLoadedMiB": 11579,
+    "memLoaded": {
+     "wsMiB": 4884,
+     "peakWsMiB": 4900,
+     "privateMiB": 16716
+    },
+    "gpuProcLoaded": {
+     "dedicatedMiB": 11079,
+     "sharedMiB": 4286
+    },
+    "ramFreeLoadedMiB": 11103,
+    "vramPeakMiB": 11850,
+    "procDedicatedPeakMiB": 11255,
+    "procSharedPeakMiB": 4286,
+    "memAfterBench": {
+     "wsMiB": 5401,
+     "peakWsMiB": 5403,
+     "privateMiB": 17342
+    },
+    "ramFreeAfterBenchMiB": 10021,
+    "exitCode": 1
+   },
+   "bench": {
+    "date": "2026-11-27 22:58",
+    "host": "Windows-11-10.0.26200-SP0",
+    "base": "http://127.0.0.1:8331/v1",
+    "model": "inkling2",
+    "runs": 3,
+    "vramAfterLoadMiB": 11659,
+    "cases": {
+     "short": {
+      "runs": [
+       {
+        "ttftSeconds": 0.8351185999345034,
+        "totalSeconds": 14.702242699917406,
+        "genTokPerSec": 36.514253599708745,
+        "genTokens": 512,
+        "prefillTokPerSec": 64.35530995662452,
+        "promptTokens": 45,
+        "contentHead": "",
+        "reasoningChars": 1272
+       },
+       {
+        "ttftSeconds": 0.8931321001145989,
+        "totalSeconds": 14.792885900009423,
+        "genTokPerSec": 36.39350739828015,
+        "genTokens": 512,
+        "prefillTokPerSec": 63.80372273454248,
+        "promptTokens": 45,
+        "contentHead": "",
+        "reasoningChars": 1272
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 36.45,
+       "min": 36.39,
+       "max": 36.51,
+       "n": 2
+      },
+      "prefillTokPerSec": {
+       "mean": 64.08,
+       "min": 63.8,
+       "max": 64.36,
+       "n": 2
+      },
+      "promptTokens": {
+       "mean": 45.0,
+       "min": 45.0,
+       "max": 45.0,
+       "n": 2
+      },
+      "ttftSeconds": {
+       "mean": 0.86,
+       "min": 0.84,
+       "max": 0.89,
+       "n": 2
+      },
+      "totalSeconds": {
+       "mean": 14.75,
+       "min": 14.7,
+       "max": 14.79,
+       "n": 2
+      }
+     },
+     "long": {
+      "runs": [
+       {
+        "ttftSeconds": 28.483023199951276,
+        "totalSeconds": 31.962513899896294,
+        "genTokPerSec": 34.71962128821277,
+        "genTokens": 128,
+        "prefillTokPerSec": 121.87556847421654,
+        "promptTokens": 3447,
+        "contentHead": "",
+        "reasoningChars": 527
+       },
+       {
+        "ttftSeconds": 28.35003980016336,
+        "totalSeconds": 32.0432089001406,
+        "genTokPerSec": 33.00032454649889,
+        "genTokens": 128,
+        "prefillTokPerSec": 122.31669307044176,
+        "promptTokens": 3447,
+        "contentHead": "",
+        "reasoningChars": 527
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 33.86,
+       "min": 33.0,
+       "max": 34.72,
+       "n": 2
+      },
+      "prefillTokPerSec": {
+       "mean": 122.1,
+       "min": 121.88,
+       "max": 122.32,
+       "n": 2
+      },
+      "promptTokens": {
+       "mean": 3447.0,
+       "min": 3447.0,
+       "max": 3447.0,
+       "n": 2
+      },
+      "ttftSeconds": {
+       "mean": 28.42,
+       "min": 28.35,
+       "max": 28.48,
+       "n": 2
+      },
+      "totalSeconds": {
+       "mean": 32.0,
+       "min": 31.96,
+       "max": 32.04,
+       "n": 2
+      }
+     },
+     "long30k": {
+      "runs": [
+       {
+        "ttftSeconds": 246.87240300001577,
+        "totalSeconds": 250.7388474000618,
+        "genTokPerSec": 31.402018531641612,
+        "genTokens": 128,
+        "prefillTokPerSec": 120.12017807513332,
+        "promptTokens": 29627,
+        "contentHead": "",
+        "reasoningChars": 310
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 31.4,
+       "min": 31.4,
+       "max": 31.4,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 120.12,
+       "min": 120.12,
+       "max": 120.12,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 29627.0,
+       "min": 29627.0,
+       "max": 29627.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 246.87,
+       "min": 246.87,
+       "max": 246.87,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 250.74,
+       "min": 250.74,
+       "max": 250.74,
+       "n": 1
+      }
+     },
+     "long100k": {
+      "runs": [
+       {
+        "ttftSeconds": 1005.140994900139,
+        "totalSeconds": 1009.6825503001455,
+        "genTokPerSec": 26.968240967815845,
+        "genTokens": 128,
+        "prefillTokPerSec": 98.34117220629179,
+        "promptTokens": 98817,
+        "contentHead": "",
+        "reasoningChars": 536
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 26.97,
+       "min": 26.97,
+       "max": 26.97,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 98.34,
+       "min": 98.34,
+       "max": 98.34,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 98817.0,
+       "min": 98817.0,
+       "max": 98817.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 1005.14,
+       "min": 1005.14,
+       "max": 1005.14,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 1009.68,
+       "min": 1009.68,
+       "max": 1009.68,
+       "n": 1
+      }
+     }
+    },
+    "vramPeakMiB": 11850
+   }
+  },
+  "C32noop_n18": {
+   "label": "(C) KV q4_0・-ub 32・--no-op-offload・専門家 GPU 18 層",
+   "result": {
+    "name": "C32noop_n18",
+    "cmd": "-m %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf --mmproj %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\mmproj-Inkling-2-Mini-Uncensored-F16.gguf --alias inkling2 --jinja -c 262144 -np 1 -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -b 2048 -ub 32 -lm none --host 127.0.0.1 --port 8331 --no-op-offload -ot blk\\.(0|1|2|3|4|5)\\.ffn_.*_exps\\.weight=CPU",
+    "vramBeforeMiB": 515,
+    "ramFreeBeforeMiB": 15408,
+    "startSeconds": 3.6,
+    "started": true,
+    "vramLoadedMiB": 11569,
+    "memLoaded": {
+     "wsMiB": 2804,
+     "peakWsMiB": 2819,
+     "privateMiB": 14632
+    },
+    "gpuProcLoaded": {
+     "dedicatedMiB": 11057,
+     "sharedMiB": 2204
+    },
+    "ramFreeLoadedMiB": 12584,
+    "vramPeakMiB": 11811,
+    "procDedicatedPeakMiB": 11241,
+    "procSharedPeakMiB": 2204,
+    "memAfterBench": {
+     "wsMiB": 4226,
+     "peakWsMiB": 4237,
+     "privateMiB": 16159
+    },
+    "ramFreeAfterBenchMiB": 11045,
+    "exitCode": 1
+   },
+   "bench": {
+    "date": "2026-11-27 23:21",
+    "host": "Windows-11-10.0.26200-SP0",
+    "base": "http://127.0.0.1:8331/v1",
+    "model": "inkling2",
+    "runs": 3,
+    "vramAfterLoadMiB": 11653,
+    "cases": {
+     "short": {
+      "runs": [
+       {
+        "ttftSeconds": 0.6186971999704838,
+        "totalSeconds": 11.230055500054732,
+        "genTokPerSec": 47.54194204088346,
+        "genTokens": 512,
+        "prefillTokPerSec": 98.11467206806107,
+        "promptTokens": 45,
+        "contentHead": "",
+        "reasoningChars": 1400
+       },
+       {
+        "ttftSeconds": 0.6086548001039773,
+        "totalSeconds": 11.526474200189114,
+        "genTokPerSec": 46.25283683311624,
+        "genTokens": 512,
+        "prefillTokPerSec": 96.44627620927555,
+        "promptTokens": 45,
+        "contentHead": "",
+        "reasoningChars": 1400
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 46.9,
+       "min": 46.25,
+       "max": 47.54,
+       "n": 2
+      },
+      "prefillTokPerSec": {
+       "mean": 97.28,
+       "min": 96.45,
+       "max": 98.11,
+       "n": 2
+      },
+      "promptTokens": {
+       "mean": 45.0,
+       "min": 45.0,
+       "max": 45.0,
+       "n": 2
+      },
+      "ttftSeconds": {
+       "mean": 0.61,
+       "min": 0.61,
+       "max": 0.62,
+       "n": 2
+      },
+      "totalSeconds": {
+       "mean": 11.38,
+       "min": 11.23,
+       "max": 11.53,
+       "n": 2
+      }
+     },
+     "long": {
+      "runs": [
+       {
+        "ttftSeconds": 14.836022299947217,
+        "totalSeconds": 17.547064599813893,
+        "genTokPerSec": 44.668780988966816,
+        "genTokens": 128,
+        "prefillTokPerSec": 234.7277491781124,
+        "promptTokens": 3447,
+        "contentHead": "",
+        "reasoningChars": 531
+       },
+       {
+        "ttftSeconds": 14.83656800002791,
+        "totalSeconds": 17.555794400162995,
+        "genTokPerSec": 44.751574145429935,
+        "genTokens": 128,
+        "prefillTokPerSec": 234.30794426285073,
+        "promptTokens": 3447,
+        "contentHead": "",
+        "reasoningChars": 531
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 44.71,
+       "min": 44.67,
+       "max": 44.75,
+       "n": 2
+      },
+      "prefillTokPerSec": {
+       "mean": 234.52,
+       "min": 234.31,
+       "max": 234.73,
+       "n": 2
+      },
+      "promptTokens": {
+       "mean": 3447.0,
+       "min": 3447.0,
+       "max": 3447.0,
+       "n": 2
+      },
+      "ttftSeconds": {
+       "mean": 14.84,
+       "min": 14.84,
+       "max": 14.84,
+       "n": 2
+      },
+      "totalSeconds": {
+       "mean": 17.55,
+       "min": 17.55,
+       "max": 17.56,
+       "n": 2
+      }
+     },
+     "long30k": {
+      "runs": [
+       {
+        "ttftSeconds": 144.44968280009925,
+        "totalSeconds": 147.54635930014774,
+        "genTokPerSec": 38.969857888895405,
+        "genTokens": 128,
+        "prefillTokPerSec": 205.4155874467371,
+        "promptTokens": 29627,
+        "contentHead": "",
+        "reasoningChars": 383
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 38.97,
+       "min": 38.97,
+       "max": 38.97,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 205.42,
+       "min": 205.42,
+       "max": 205.42,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 29627.0,
+       "min": 29627.0,
+       "max": 29627.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 144.45,
+       "min": 144.45,
+       "max": 144.45,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 147.55,
+       "min": 147.55,
+       "max": 147.55,
+       "n": 1
+      }
+     },
+     "long100k": {
+      "runs": [
+       {
+        "ttftSeconds": 669.2269584001042,
+        "totalSeconds": 672.873978999909,
+        "genTokPerSec": 33.49308038233802,
+        "genTokens": 128,
+        "prefillTokPerSec": 147.71467738638805,
+        "promptTokens": 98817,
+        "contentHead": "",
+        "reasoningChars": 532
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 33.49,
+       "min": 33.49,
+       "max": 33.49,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 147.71,
+       "min": 147.71,
+       "max": 147.71,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 98817.0,
+       "min": 98817.0,
+       "max": 98817.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 669.23,
+       "min": 669.23,
+       "max": 669.23,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 672.87,
+       "min": 672.87,
+       "max": 672.87,
+       "n": 1
+      }
+     },
+     "needle100k": {
+      "runs": [
+       {
+        "ttftSeconds": 658.7320787000936,
+        "totalSeconds": 673.3577535001095,
+        "genTokPerSec": 33.6552249059499,
+        "genTokens": 498,
+        "prefillTokPerSec": 150.22971955107204,
+        "promptTokens": 98893,
+        "contentHead": "合言葉：みかん色のペンギン  \n金庫の番号：4729  \n集合場所：三番目の灯台",
+        "reasoningChars": 1060,
+        "content": "合言葉：みかん色のペンギン  \n金庫の番号：4729  \n集合場所：三番目の灯台",
+        "needleFound": [
+         "みかん色のペンギン",
+         "4729",
+         "三番目の灯台"
+        ],
+        "answer": "合言葉：みかん色のペンギン  \n金庫の番号：4729  \n集合場所：三番目の灯台"
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 33.66,
+       "min": 33.66,
+       "max": 33.66,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 150.23,
+       "min": 150.23,
+       "max": 150.23,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 98893.0,
+       "min": 98893.0,
+       "max": 98893.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 658.73,
+       "min": 658.73,
+       "max": 658.73,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 673.36,
+       "min": 673.36,
+       "max": 673.36,
+       "n": 1
+      }
+     }
+    },
+    "vramPeakMiB": 11815
+   }
+  },
+  "Cop_n17": {
+   "label": "(C') KV q4_0・-ub 32・op offload あり・専門家 GPU 17 層",
+   "result": {
+    "name": "Cop_n17",
+    "cmd": "-m %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf --mmproj %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\mmproj-Inkling-2-Mini-Uncensored-F16.gguf --alias inkling2 --jinja -c 262144 -np 1 -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -b 2048 -ub 32 -lm none --host 127.0.0.1 --port 8331 -ot blk\\.(0|1|2|3|4|5|23)\\.ffn_.*_exps\\.weight=CPU",
+    "vramBeforeMiB": 543,
+    "ramFreeBeforeMiB": 15292,
+    "startSeconds": 3.6,
+    "started": true,
+    "vramLoadedMiB": 11513,
+    "memLoaded": {
+     "wsMiB": 3056,
+     "peakWsMiB": 3071,
+     "privateMiB": 14797
+    },
+    "gpuProcLoaded": {
+     "dedicatedMiB": 10973,
+     "sharedMiB": 2458
+    },
+    "ramFreeLoadedMiB": 12199,
+    "vramPeakMiB": 11723,
+    "procDedicatedPeakMiB": 11171,
+    "procSharedPeakMiB": 2458,
+    "memAfterBench": {
+     "wsMiB": 3906,
+     "peakWsMiB": 3906,
+     "privateMiB": 15769
+    },
+    "ramFreeAfterBenchMiB": 11351,
+    "exitCode": 1
+   },
+   "bench": {
+    "date": "2026-11-27 23:48",
+    "host": "Windows-11-10.0.26200-SP0",
+    "base": "http://127.0.0.1:8331/v1",
+    "model": "inkling2",
+    "runs": 3,
+    "vramAfterLoadMiB": 11597,
+    "cases": {
+     "short": {
+      "runs": [
+       {
+        "ttftSeconds": 0.5632974000182003,
+        "totalSeconds": 11.116592600010335,
+        "genTokPerSec": 47.99760744607267,
+        "genTokens": 512,
+        "prefillTokPerSec": 100.09631489855795,
+        "promptTokens": 45,
+        "contentHead": "",
+        "reasoningChars": 1400
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 48.0,
+       "min": 48.0,
+       "max": 48.0,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 100.1,
+       "min": 100.1,
+       "max": 100.1,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 45.0,
+       "min": 45.0,
+       "max": 45.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 0.56,
+       "min": 0.56,
+       "max": 0.56,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 11.12,
+       "min": 11.12,
+       "max": 11.12,
+       "n": 1
+      }
+     },
+     "long": {
+      "runs": [
+       {
+        "ttftSeconds": 16.763724100077525,
+        "totalSeconds": 19.439420900074765,
+        "genTokPerSec": 45.34253608301897,
+        "genTokens": 128,
+        "prefillTokPerSec": 207.4824416403717,
+        "promptTokens": 3447,
+        "contentHead": "",
+        "reasoningChars": 524
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 45.34,
+       "min": 45.34,
+       "max": 45.34,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 207.48,
+       "min": 207.48,
+       "max": 207.48,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 3447.0,
+       "min": 3447.0,
+       "max": 3447.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 16.76,
+       "min": 16.76,
+       "max": 16.76,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 19.44,
+       "min": 19.44,
+       "max": 19.44,
+       "n": 1
+      }
+     },
+     "long30k": {
+      "runs": [
+       {
+        "ttftSeconds": 163.63385220011696,
+        "totalSeconds": 166.64281600015238,
+        "genTokPerSec": 40.52872433446729,
+        "genTokens": 128,
+        "prefillTokPerSec": 181.24528794062726,
+        "promptTokens": 29627,
+        "contentHead": "",
+        "reasoningChars": 539
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 40.53,
+       "min": 40.53,
+       "max": 40.53,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 181.25,
+       "min": 181.25,
+       "max": 181.25,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 29627.0,
+       "min": 29627.0,
+       "max": 29627.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 163.63,
+       "min": 163.63,
+       "max": 163.63,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 166.64,
+       "min": 166.64,
+       "max": 166.64,
+       "n": 1
+      }
+     },
+     "image": {
+      "runs": [
+       {
+        "ttftSeconds": 0.9520892000291497,
+        "totalSeconds": 6.282619799952954,
+        "genTokPerSec": 47.33921144012378,
+        "genTokens": 256,
+        "prefillTokPerSec": 114.11914286600305,
+        "promptTokens": 92,
+        "contentHead": "",
+        "reasoningChars": 807
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 47.34,
+       "min": 47.34,
+       "max": 47.34,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 114.12,
+       "min": 114.12,
+       "max": 114.12,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 92.0,
+       "min": 92.0,
+       "max": 92.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 0.95,
+       "min": 0.95,
+       "max": 0.95,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 6.28,
+       "min": 6.28,
+       "max": 6.28,
+       "n": 1
+      }
+     }
+    },
+    "vramPeakMiB": 11723
+   }
+  },
+  "D_n21_long": {
+   "label": "(D) 採用: KV q4_0・-ub 32・--no-op-offload・--no-mmproj-offload・専門家 GPU 21 層",
+   "result": {
+    "name": "D_n21_long",
+    "cmd": "-m %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf --mmproj %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\mmproj-Inkling-2-Mini-Uncensored-F16.gguf --alias inkling2 --jinja -c 262144 -np 1 -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -b 2048 -ub 32 -lm none --host 127.0.0.1 --port 8331 --no-op-offload --no-mmproj-offload -ot blk\\.(3|4|5)\\.ffn_.*_exps\\.weight=CPU",
+    "vramBeforeMiB": 291,
+    "ramFreeBeforeMiB": 14908,
+    "startSeconds": 3.6,
+    "started": true,
+    "vramLoadedMiB": 11409,
+    "memLoaded": {
+     "wsMiB": 2638,
+     "peakWsMiB": 2654,
+     "privateMiB": 14623
+    },
+    "gpuProcLoaded": {
+     "dedicatedMiB": 11119,
+     "sharedMiB": 1430
+    },
+    "ramFreeLoadedMiB": 12209,
+    "vramPeakMiB": 11717,
+    "procDedicatedPeakMiB": 11303,
+    "procSharedPeakMiB": 1430,
+    "memAfterBench": {
+     "wsMiB": 5060,
+     "peakWsMiB": 5060,
+     "privateMiB": 17121
+    },
+    "ramFreeAfterBenchMiB": 10062,
+    "exitCode": 1
+   },
+   "bench": {
+    "date": "2026-11-27 23:59",
+    "host": "Windows-11-10.0.26200-SP0",
+    "base": "http://127.0.0.1:8331/v1",
+    "model": "inkling2",
+    "runs": 3,
+    "vramAfterLoadMiB": 11495,
+    "cases": {
+     "short": {
+      "runs": [
+       {
+        "ttftSeconds": 0.5652041998691857,
+        "totalSeconds": 10.132939300034195,
+        "genTokPerSec": 52.79321568952383,
+        "genTokens": 512,
+        "prefillTokPerSec": 102.79253040945693,
+        "promptTokens": 45,
+        "contentHead": "",
+        "reasoningChars": 1145
+       },
+       {
+        "ttftSeconds": 0.4950997999403626,
+        "totalSeconds": 10.069895199965686,
+        "genTokPerSec": 52.71779309081223,
+        "genTokens": 512,
+        "prefillTokPerSec": 123.48795855195274,
+        "promptTokens": 45,
+        "contentHead": "",
+        "reasoningChars": 1145
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 52.76,
+       "min": 52.72,
+       "max": 52.79,
+       "n": 2
+      },
+      "prefillTokPerSec": {
+       "mean": 113.14,
+       "min": 102.79,
+       "max": 123.49,
+       "n": 2
+      },
+      "promptTokens": {
+       "mean": 45.0,
+       "min": 45.0,
+       "max": 45.0,
+       "n": 2
+      },
+      "ttftSeconds": {
+       "mean": 0.53,
+       "min": 0.5,
+       "max": 0.57,
+       "n": 2
+      },
+      "totalSeconds": {
+       "mean": 10.1,
+       "min": 10.07,
+       "max": 10.13,
+       "n": 2
+      }
+     },
+     "long": {
+      "runs": [
+       {
+        "ttftSeconds": 10.204845299944282,
+        "totalSeconds": 12.670483000110835,
+        "genTokPerSec": 49.07455816475064,
+        "genTokens": 128,
+        "prefillTokPerSec": 342.0505448893957,
+        "promptTokens": 3447,
+        "contentHead": "",
+        "reasoningChars": 527
+       },
+       {
+        "ttftSeconds": 10.405883500119671,
+        "totalSeconds": 12.846594700124115,
+        "genTokPerSec": 49.04637624517936,
+        "genTokens": 128,
+        "prefillTokPerSec": 336.2307180657146,
+        "promptTokens": 3447,
+        "contentHead": "",
+        "reasoningChars": 527
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 49.06,
+       "min": 49.05,
+       "max": 49.07,
+       "n": 2
+      },
+      "prefillTokPerSec": {
+       "mean": 339.14,
+       "min": 336.23,
+       "max": 342.05,
+       "n": 2
+      },
+      "promptTokens": {
+       "mean": 3447.0,
+       "min": 3447.0,
+       "max": 3447.0,
+       "n": 2
+      },
+      "ttftSeconds": {
+       "mean": 10.31,
+       "min": 10.2,
+       "max": 10.41,
+       "n": 2
+      },
+      "totalSeconds": {
+       "mean": 12.76,
+       "min": 12.67,
+       "max": 12.85,
+       "n": 2
+      }
+     },
+     "long30k": {
+      "runs": [
+       {
+        "ttftSeconds": 107.0381126999855,
+        "totalSeconds": 109.83177889999934,
+        "genTokPerSec": 43.079572040068754,
+        "genTokens": 128,
+        "prefillTokPerSec": 277.3197617414479,
+        "promptTokens": 29627,
+        "contentHead": "",
+        "reasoningChars": 380
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 43.08,
+       "min": 43.08,
+       "max": 43.08,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 277.32,
+       "min": 277.32,
+       "max": 277.32,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 29627.0,
+       "min": 29627.0,
+       "max": 29627.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 107.04,
+       "min": 107.04,
+       "max": 107.04,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 109.83,
+       "min": 109.83,
+       "max": 109.83,
+       "n": 1
+      }
+     },
+     "long100k": {
+      "runs": [
+       {
+        "ttftSeconds": 554.9469604000915,
+        "totalSeconds": 558.395085999975,
+        "genTokPerSec": 35.58051857345094,
+        "genTokens": 128,
+        "prefillTokPerSec": 178.14072878892392,
+        "promptTokens": 98817,
+        "contentHead": "",
+        "reasoningChars": 505
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 35.58,
+       "min": 35.58,
+       "max": 35.58,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 178.14,
+       "min": 178.14,
+       "max": 178.14,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 98817.0,
+       "min": 98817.0,
+       "max": 98817.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 554.95,
+       "min": 554.95,
+       "max": 554.95,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 558.4,
+       "min": 558.4,
+       "max": 558.4,
+       "n": 1
+      }
+     },
+     "needle100k": {
+      "runs": [
+       {
+        "ttftSeconds": 556.5852858000435,
+        "totalSeconds": 571.2734984999988,
+        "genTokPerSec": 35.67511341853639,
+        "genTokens": 530,
+        "prefillTokPerSec": 177.83259749213653,
+        "promptTokens": 98893,
+        "contentHead": "合言葉：みかん色のペンギン  \n金庫の番号：4729  \n集合場所：三番目の灯台",
+        "reasoningChars": 1322,
+        "content": "合言葉：みかん色のペンギン  \n金庫の番号：4729  \n集合場所：三番目の灯台",
+        "needleFound": [
+         "みかん色のペンギン",
+         "4729",
+         "三番目の灯台"
+        ],
+        "answer": "合言葉：みかん色のペンギン  \n金庫の番号：4729  \n集合場所：三番目の灯台"
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 35.68,
+       "min": 35.68,
+       "max": 35.68,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 177.83,
+       "min": 177.83,
+       "max": 177.83,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 98893.0,
+       "min": 98893.0,
+       "max": 98893.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 556.59,
+       "min": 556.59,
+       "max": 556.59,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 571.27,
+       "min": 571.27,
+       "max": 571.27,
+       "n": 1
+      }
+     },
+     "image": {
+      "runs": [
+       {
+        "ttftSeconds": 1.2914128999691457,
+        "totalSeconds": 6.0910539999604225,
+        "genTokPerSec": 52.63672854681759,
+        "genTokens": 256,
+        "prefillTokPerSec": 89.17640741211035,
+        "promptTokens": 92,
+        "contentHead": "",
+        "reasoningChars": 787
+       },
+       {
+        "ttftSeconds": 1.0496105998754501,
+        "totalSeconds": 5.890070199966431,
+        "genTokPerSec": 52.212937874589436,
+        "genTokens": 256,
+        "prefillTokPerSec": 92.48396860772421,
+        "promptTokens": 92,
+        "contentHead": "",
+        "reasoningChars": 787
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 52.42,
+       "min": 52.21,
+       "max": 52.64,
+       "n": 2
+      },
+      "prefillTokPerSec": {
+       "mean": 90.83,
+       "min": 89.18,
+       "max": 92.48,
+       "n": 2
+      },
+      "promptTokens": {
+       "mean": 92.0,
+       "min": 92.0,
+       "max": 92.0,
+       "n": 2
+      },
+      "ttftSeconds": {
+       "mean": 1.17,
+       "min": 1.05,
+       "max": 1.29,
+       "n": 2
+      },
+      "totalSeconds": {
+       "mean": 5.99,
+       "min": 5.89,
+       "max": 6.09,
+       "n": 2
+      }
+     }
+    },
+    "vramPeakMiB": 11717
+   }
+  },
+  "D_n22": {
+   "label": "(D) で専門家 GPU 22 層（共有メモリにあふれた）",
+   "result": {
+    "name": "D_n22",
+    "cmd": "-m %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf --mmproj %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\mmproj-Inkling-2-Mini-Uncensored-F16.gguf --alias inkling2 --jinja -c 262144 -np 1 -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -b 2048 -ub 32 -lm none --host 127.0.0.1 --port 8331 --no-op-offload --no-mmproj-offload -ot blk\\.(4|5)\\.ffn_.*_exps\\.weight=CPU",
+    "vramBeforeMiB": 391,
+    "ramFreeBeforeMiB": 15160,
+    "startSeconds": 3.6,
+    "started": true,
+    "vramLoadedMiB": 11728,
+    "memLoaded": {
+     "wsMiB": 2480,
+     "peakWsMiB": 2496,
+     "privateMiB": 14624
+    },
+    "gpuProcLoaded": {
+     "dedicatedMiB": 11341,
+     "sharedMiB": 1208
+    },
+    "ramFreeLoadedMiB": 12630,
+    "vramPeakMiB": 11922,
+    "procDedicatedPeakMiB": 11525,
+    "procSharedPeakMiB": 1208,
+    "memAfterBench": {
+     "wsMiB": 2783,
+     "peakWsMiB": 2783,
+     "privateMiB": 15046
+    },
+    "ramFreeAfterBenchMiB": 12285,
+    "exitCode": 1
+   },
+   "bench": {
+    "date": "2026-11-28 00:21",
+    "host": "Windows-11-10.0.26200-SP0",
+    "base": "http://127.0.0.1:8331/v1",
+    "model": "inkling2",
+    "runs": 3,
+    "vramAfterLoadMiB": 11814,
+    "cases": {
+     "long30k": {
+      "runs": [
+       {
+        "ttftSeconds": 121.39732030010782,
+        "totalSeconds": 124.12062659999356,
+        "genTokPerSec": 44.51345392857518,
+        "genTokens": 128,
+        "prefillTokPerSec": 244.41322491110867,
+        "promptTokens": 29627,
+        "contentHead": "",
+        "reasoningChars": 208
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 44.51,
+       "min": 44.51,
+       "max": 44.51,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 244.41,
+       "min": 244.41,
+       "max": 244.41,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 29627.0,
+       "min": 29627.0,
+       "max": 29627.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 121.4,
+       "min": 121.4,
+       "max": 121.4,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 124.12,
+       "min": 124.12,
+       "max": 124.12,
+       "n": 1
+      }
+     }
+    },
+    "vramPeakMiB": 11922
+   }
+  },
+  "E16_n23": {
+   "label": "(E) KV q4_0・-ub 16・--no-op-offload・--no-mmproj-offload・専門家 GPU 23 層",
+   "result": {
+    "name": "E16_n23",
+    "cmd": "-m %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf --mmproj %MODELS%\\Inkling-2-Mini-Uncensored-AD-IQ2_M\\mmproj-Inkling-2-Mini-Uncensored-F16.gguf --alias inkling2 --jinja -c 262144 -np 1 -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -b 2048 -ub 16 -lm none --host 127.0.0.1 --port 8331 --no-op-offload --no-mmproj-offload -ot blk\\.(5)\\.ffn_.*_exps\\.weight=CPU",
+    "vramBeforeMiB": 294,
+    "ramFreeBeforeMiB": 14887,
+    "startSeconds": 3.6,
+    "started": true,
+    "vramLoadedMiB": 11693,
+    "memLoaded": {
+     "wsMiB": 1974,
+     "peakWsMiB": 1990,
+     "privateMiB": 14243
+    },
+    "gpuProcLoaded": {
+     "dedicatedMiB": 11402,
+     "sharedMiB": 766
+    },
+    "ramFreeLoadedMiB": 12927,
+    "vramPeakMiB": 11885,
+    "procDedicatedPeakMiB": 11586,
+    "procSharedPeakMiB": 766,
+    "memAfterBench": {
+     "wsMiB": 2371,
+     "peakWsMiB": 2371,
+     "privateMiB": 14723
+    },
+    "ramFreeAfterBenchMiB": 12674,
+    "exitCode": 1
+   },
+   "bench": {
+    "date": "2026-11-27 23:55",
+    "host": "Windows-11-10.0.26200-SP0",
+    "base": "http://127.0.0.1:8331/v1",
+    "model": "inkling2",
+    "runs": 3,
+    "vramAfterLoadMiB": 11781,
+    "cases": {
+     "short": {
+      "runs": [
+       {
+        "ttftSeconds": 0.49366909987293184,
+        "totalSeconds": 9.448777299840003,
+        "genTokPerSec": 56.34948413205143,
+        "genTokens": 512,
+        "prefillTokPerSec": 120.29544561442904,
+        "promptTokens": 45,
+        "contentHead": "日本は、北緯の高さと季節風（夏は南からの湿った風、冬は北からの冷たい風）の影響で、四季がはっきり分かれます。地域差は大きく、北の北海道や東北は寒く雪が多く、南の",
+        "reasoningChars": 1180
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 56.35,
+       "min": 56.35,
+       "max": 56.35,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 120.3,
+       "min": 120.3,
+       "max": 120.3,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 45.0,
+       "min": 45.0,
+       "max": 45.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 0.49,
+       "min": 0.49,
+       "max": 0.49,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 9.45,
+       "min": 9.45,
+       "max": 9.45,
+       "n": 1
+      }
+     },
+     "long": {
+      "runs": [
+       {
+        "ttftSeconds": 12.039475099882111,
+        "totalSeconds": 14.316474199993536,
+        "genTokPerSec": 52.593370833373015,
+        "genTokens": 128,
+        "prefillTokPerSec": 290.5250158726787,
+        "promptTokens": 3447,
+        "contentHead": "",
+        "reasoningChars": 532
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 52.59,
+       "min": 52.59,
+       "max": 52.59,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 290.53,
+       "min": 290.53,
+       "max": 290.53,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 3447.0,
+       "min": 3447.0,
+       "max": 3447.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 12.04,
+       "min": 12.04,
+       "max": 12.04,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 14.32,
+       "min": 14.32,
+       "max": 14.32,
+       "n": 1
+      }
+     },
+     "long30k": {
+      "runs": [
+       {
+        "ttftSeconds": 132.3165623000823,
+        "totalSeconds": 134.95661320001818,
+        "genTokPerSec": 45.80624032478428,
+        "genTokens": 128,
+        "prefillTokPerSec": 224.22360391820285,
+        "promptTokens": 29627,
+        "contentHead": "",
+        "reasoningChars": 208
+       }
+      ],
+      "genTokPerSec": {
+       "mean": 45.81,
+       "min": 45.81,
+       "max": 45.81,
+       "n": 1
+      },
+      "prefillTokPerSec": {
+       "mean": 224.22,
+       "min": 224.22,
+       "max": 224.22,
+       "n": 1
+      },
+      "promptTokens": {
+       "mean": 29627.0,
+       "min": 29627.0,
+       "max": 29627.0,
+       "n": 1
+      },
+      "ttftSeconds": {
+       "mean": 132.32,
+       "min": 132.32,
+       "max": 132.32,
+       "n": 1
+      },
+      "totalSeconds": {
+       "mean": 134.96,
+       "min": 134.96,
+       "max": 134.96,
+       "n": 1
+      }
+     }
+    },
+    "vramPeakMiB": 11885
+   }
+  }
+ },
+ "computeBufferMiB": {
+  "256K -nkvo": {
+   "ub32": 2139.88,
+   "ub64": 3735.75,
+   "ub128": 6927.48,
+   "ub256": 13310.94
+  },
+  "256K KV on GPU --no-op-offload": {
+   "ub16": 1242.97,
+   "ub32": 1595.95,
+   "ub64": 3191.82
+  },
+  "32K KV q8_0 all GPU": {
+   "ub256": 1677.79
+  }
+ },
+ "kvCacheMiB": {
+  "q8_0": {
+   "full(262144 cells, 8 layers)": 4352.0,
+   "swa(1280 cells, 40 layers)": 106.25
+  },
+  "q4_0": {
+   "full(262144 cells, 8 layers)": 2304.0,
+   "swa(1280 cells, 40 layers)": 56.25
+  },
+  "q8_0 32K full": 544.0
+ }
+}

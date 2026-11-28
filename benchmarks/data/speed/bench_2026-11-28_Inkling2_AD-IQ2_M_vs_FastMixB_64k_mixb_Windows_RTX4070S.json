@@ -1,0 +1,390 @@
+{
+  "date": "2026-11-28 10:03",
+  "host": "Windows-11-10.0.26200-SP0",
+  "base": "http://127.0.0.1:8232/v1",
+  "model": "inkling2_mixb",
+  "runs": 3,
+  "vramAfterLoadMiB": 11421,
+  "serverRamAfterLoadMiB": 2964,
+  "cases": {
+    "short": {
+      "runs": [
+        {
+          "ttftSeconds": 0.3404035000130534,
+          "totalSeconds": 8.967628699960187,
+          "genTokPerSec": 58.85243058234883,
+          "genTokens": 512,
+          "prefillTokPerSec": 179.0702671728386,
+          "promptTokens": 45,
+          "contentHead": "",
+          "reasoningChars": 1577
+        },
+        {
+          "ttftSeconds": 0.3515198000241071,
+          "totalSeconds": 9.013715300010517,
+          "genTokPerSec": 58.585196174421085,
+          "genTokens": 512,
+          "prefillTokPerSec": 203.62267361095397,
+          "promptTokens": 45,
+          "contentHead": "",
+          "reasoningChars": 1577
+        },
+        {
+          "ttftSeconds": 0.2942657999228686,
+          "totalSeconds": 9.000429200008512,
+          "genTokPerSec": 58.3063965768326,
+          "genTokens": 512,
+          "prefillTokPerSec": 194.42980220008124,
+          "promptTokens": 45,
+          "contentHead": "",
+          "reasoningChars": 1577
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 58.58,
+        "min": 58.31,
+        "max": 58.85,
+        "n": 3
+      },
+      "prefillTokPerSec": {
+        "mean": 192.37,
+        "min": 179.07,
+        "max": 203.62,
+        "n": 3
+      },
+      "promptTokens": {
+        "mean": 45.0,
+        "min": 45.0,
+        "max": 45.0,
+        "n": 3
+      },
+      "ttftSeconds": {
+        "mean": 0.33,
+        "min": 0.29,
+        "max": 0.35,
+        "n": 3
+      },
+      "totalSeconds": {
+        "mean": 8.99,
+        "min": 8.97,
+        "max": 9.01,
+        "n": 3
+      }
+    },
+    "long": {
+      "runs": [
+        {
+          "ttftSeconds": 2.0728188001085073,
+          "totalSeconds": 4.37052490003407,
+          "genTokPerSec": 54.02439180020334,
+          "genTokens": 128,
+          "prefillTokPerSec": 1744.0042580620352,
+          "promptTokens": 3447,
+          "contentHead": "",
+          "reasoningChars": 654
+        },
+        {
+          "ttftSeconds": 2.083510800031945,
+          "totalSeconds": 4.372818500036374,
+          "genTokPerSec": 54.210976314071935,
+          "genTokens": 128,
+          "prefillTokPerSec": 1750.5868300209138,
+          "promptTokens": 3447,
+          "contentHead": "",
+          "reasoningChars": 654
+        },
+        {
+          "ttftSeconds": 2.020799399819225,
+          "totalSeconds": 4.317617299966514,
+          "genTokPerSec": 53.979844691061025,
+          "genTokens": 128,
+          "prefillTokPerSec": 1766.0584771831595,
+          "promptTokens": 3447,
+          "contentHead": "",
+          "reasoningChars": 654
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 54.07,
+        "min": 53.98,
+        "max": 54.21,
+        "n": 3
+      },
+      "prefillTokPerSec": {
+        "mean": 1753.55,
+        "min": 1744.0,
+        "max": 1766.06,
+        "n": 3
+      },
+      "promptTokens": {
+        "mean": 3447.0,
+        "min": 3447.0,
+        "max": 3447.0,
+        "n": 3
+      },
+      "ttftSeconds": {
+        "mean": 2.06,
+        "min": 2.02,
+        "max": 2.08,
+        "n": 3
+      },
+      "totalSeconds": {
+        "mean": 4.35,
+        "min": 4.32,
+        "max": 4.37,
+        "n": 3
+      }
+    },
+    "long30k": {
+      "runs": [
+        {
+          "ttftSeconds": 17.353472999995574,
+          "totalSeconds": 20.04426999995485,
+          "genTokPerSec": 46.08751474709749,
+          "genTokens": 128,
+          "prefillTokPerSec": 1722.4040660991093,
+          "promptTokens": 29627,
+          "contentHead": "",
+          "reasoningChars": 659
+        },
+        {
+          "ttftSeconds": 17.369399199960753,
+          "totalSeconds": 20.103503999998793,
+          "genTokPerSec": 45.46116775063512,
+          "genTokens": 128,
+          "prefillTokPerSec": 1721.2474922318156,
+          "promptTokens": 29627,
+          "contentHead": "",
+          "reasoningChars": 659
+        },
+        {
+          "ttftSeconds": 17.414473899872974,
+          "totalSeconds": 20.13386289984919,
+          "genTokPerSec": 45.61172142228122,
+          "genTokens": 128,
+          "prefillTokPerSec": 1716.6349967683088,
+          "promptTokens": 29627,
+          "contentHead": "",
+          "reasoningChars": 659
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 45.72,
+        "min": 45.46,
+        "max": 46.09,
+        "n": 3
+      },
+      "prefillTokPerSec": {
+        "mean": 1720.1,
+        "min": 1716.63,
+        "max": 1722.4,
+        "n": 3
+      },
+      "promptTokens": {
+        "mean": 29627.0,
+        "min": 29627.0,
+        "max": 29627.0,
+        "n": 3
+      },
+      "ttftSeconds": {
+        "mean": 17.38,
+        "min": 17.35,
+        "max": 17.41,
+        "n": 3
+      },
+      "totalSeconds": {
+        "mean": 20.09,
+        "min": 20.04,
+        "max": 20.13,
+        "n": 3
+      }
+    },
+    "long60k": {
+      "runs": [
+        {
+          "ttftSeconds": 39.10842169984244,
+          "totalSeconds": 42.23710209992714,
+          "genTokPerSec": 39.75100222605613,
+          "genTokens": 128,
+          "prefillTokPerSec": 1525.3629406523655,
+          "promptTokens": 59292,
+          "contentHead": "",
+          "reasoningChars": 545
+        },
+        {
+          "ttftSeconds": 38.92966719996184,
+          "totalSeconds": 42.01537249982357,
+          "genTokPerSec": 40.287021234749616,
+          "genTokens": 128,
+          "prefillTokPerSec": 1531.8402102474715,
+          "promptTokens": 59292,
+          "contentHead": "",
+          "reasoningChars": 545
+        },
+        {
+          "ttftSeconds": 38.84587739990093,
+          "totalSeconds": 41.936595199862495,
+          "genTokPerSec": 40.20428843632859,
+          "genTokens": 128,
+          "prefillTokPerSec": 1535.8734149357397,
+          "promptTokens": 59292,
+          "contentHead": "",
+          "reasoningChars": 545
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 40.08,
+        "min": 39.75,
+        "max": 40.29,
+        "n": 3
+      },
+      "prefillTokPerSec": {
+        "mean": 1531.03,
+        "min": 1525.36,
+        "max": 1535.87,
+        "n": 3
+      },
+      "promptTokens": {
+        "mean": 59292.0,
+        "min": 59292.0,
+        "max": 59292.0,
+        "n": 3
+      },
+      "ttftSeconds": {
+        "mean": 38.96,
+        "min": 38.85,
+        "max": 39.11,
+        "n": 3
+      },
+      "totalSeconds": {
+        "mean": 42.06,
+        "min": 41.94,
+        "max": 42.24,
+        "n": 3
+      }
+    },
+    "image": {
+      "runs": [
+        {
+          "ttftSeconds": 1.2861685999669135,
+          "totalSeconds": 5.56114190001972,
+          "genTokPerSec": 59.18913668117922,
+          "genTokens": 256,
+          "prefillTokPerSec": 100.86237329164355,
+          "promptTokens": 92,
+          "contentHead": "上半分が青、下半分が白の長方形",
+          "reasoningChars": 825
+        },
+        {
+          "ttftSeconds": 0.871890899958089,
+          "totalSeconds": 5.146247900091112,
+          "genTokPerSec": 59.19350589207516,
+          "genTokens": 256,
+          "prefillTokPerSec": 113.84757789278034,
+          "promptTokens": 92,
+          "contentHead": "上半分が青、下半分が白の長方形",
+          "reasoningChars": 825
+        },
+        {
+          "ttftSeconds": 0.82511269999668,
+          "totalSeconds": 5.078209799947217,
+          "genTokPerSec": 59.47337377056292,
+          "genTokens": 256,
+          "prefillTokPerSec": 117.2216431926079,
+          "promptTokens": 92,
+          "contentHead": "上半分が青、下半分が白の長方形",
+          "reasoningChars": 825
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 59.29,
+        "min": 59.19,
+        "max": 59.47,
+        "n": 3
+      },
+      "prefillTokPerSec": {
+        "mean": 110.64,
+        "min": 100.86,
+        "max": 117.22,
+        "n": 3
+      },
+      "promptTokens": {
+        "mean": 92.0,
+        "min": 92.0,
+        "max": 92.0,
+        "n": 3
+      },
+      "ttftSeconds": {
+        "mean": 0.99,
+        "min": 0.83,
+        "max": 1.29,
+        "n": 3
+      },
+      "totalSeconds": {
+        "mean": 5.26,
+        "min": 5.08,
+        "max": 5.56,
+        "n": 3
+      }
+    },
+    "needle60k": {
+      "runs": [
+        {
+          "ttftSeconds": 38.99036390008405,
+          "totalSeconds": 47.69715650007129,
+          "genTokPerSec": 40.35041945628836,
+          "genTokens": 355,
+          "prefillTokPerSec": 1531.5670419300016,
+          "promptTokens": 59368,
+          "contentHead": "合言葉：みかん色のペンギン  \n金庫の番号：4729  \n集合場所：三番目の灯台",
+          "reasoningChars": 769,
+          "content": "合言葉：みかん色のペンギン  \n金庫の番号：4729  \n集合場所：三番目の灯台",
+          "needleFound": [
+            "みかん色のペンギン",
+            "4729",
+            "三番目の灯台"
+          ],
+          "answer": "合言葉：みかん色のペンギン  \n金庫の番号：4729  \n集合場所：三番目の灯台"
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 40.35,
+        "min": 40.35,
+        "max": 40.35,
+        "n": 1
+      },
+      "prefillTokPerSec": {
+        "mean": 1531.57,
+        "min": 1531.57,
+        "max": 1531.57,
+        "n": 1
+      },
+      "promptTokens": {
+        "mean": 59368.0,
+        "min": 59368.0,
+        "max": 59368.0,
+        "n": 1
+      },
+      "ttftSeconds": {
+        "mean": 38.99,
+        "min": 38.99,
+        "max": 38.99,
+        "n": 1
+      },
+      "totalSeconds": {
+        "mean": 47.7,
+        "min": 47.7,
+        "max": 47.7,
+        "n": 1
+      }
+    }
+  },
+  "vramPeakMiB": 11458,
+  "serverRamPeakMiB": 4645,
+  "loadSeconds": [
+    4.5,
+    4.0,
+    4.0
+  ],
+  "contextSize": 65536
+}

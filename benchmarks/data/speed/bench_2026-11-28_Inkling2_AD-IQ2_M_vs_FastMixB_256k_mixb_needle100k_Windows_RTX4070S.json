@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-28 10:55",
+  "host": "Windows-11-10.0.26200-SP0",
+  "base": "http://127.0.0.1:8232/v1",
+  "model": "inkling2_mixb",
+  "runs": 3,
+  "vramAfterLoadMiB": 11710,
+  "serverRamAfterLoadMiB": 5103,
+  "cases": {
+    "needle100k": {
+      "runs": [
+        {
+          "ttftSeconds": 87.19476430001669,
+          "totalSeconds": 103.336653099861,
+          "genTokPerSec": 29.573285219241242,
+          "genTokens": 481,
+          "prefillTokPerSec": 1137.6598436065997,
+          "promptTokens": 98893,
+          "contentHead": "合言葉：みかん色のペンギン  \n金庫の番号：4729  \n集合場所：三番目の灯台",
+          "reasoningChars": 1080,
+          "content": "合言葉：みかん色のペンギン  \n金庫の番号：4729  \n集合場所：三番目の灯台",
+          "needleFound": [
+            "みかん色のペンギン",
+            "4729",
+            "三番目の灯台"
+          ],
+          "answer": "合言葉：みかん色のペンギン  \n金庫の番号：4729  \n集合場所：三番目の灯台"
+        }
+      ],
+      "genTokPerSec": {
+        "mean": 29.57,
+        "min": 29.57,
+        "max": 29.57,
+        "n": 1
+      },
+      "prefillTokPerSec": {
+        "mean": 1137.66,
+        "min": 1137.66,
+        "max": 1137.66,
+        "n": 1
+      },
+      "promptTokens": {
+        "mean": 98893.0,
+        "min": 98893.0,
+        "max": 98893.0,
+        "n": 1
+      },
+      "ttftSeconds": {
+        "mean": 87.19,
+        "min": 87.19,
+        "max": 87.19,
+        "n": 1
+      },
+      "totalSeconds": {
+        "mean": 103.34,
+        "min": 103.34,
+        "max": 103.34,
+        "n": 1
+      }
+    }
+  },
+  "vramPeakMiB": 11727,
+  "serverRamPeakMiB": 5280,
+  "loadSeconds": [
+    6.5,
+    5.5,
+    5.5
+  ],
+  "contextSize": 262144
+}

@@ -1,0 +1,25 @@
+{
+  "note": "形式の指定に従う力 10 問（自作・2026-11-28）。採点は quality_eval.py の check の種類ごとの決まり（本文だけを見る。考えた部分は見ない）",
+  "problems": [
+    {"id": "f01_json_array", "prompt": "日本の都道府県の名前を 3 つ、JSON の文字列の配列だけで返してください。説明の文やコードブロック（```）は付けないでください。",
+     "check": {"type": "json_array_of_str", "len": 3}},
+    {"id": "f02_json_object", "prompt": "架空の人物を 1 人考え、次のキーだけを持つ JSON オブジェクトを返してください: name（文字列）、age（整数）、hobbies（文字列 2 つの配列）。JSON 以外は何も書かないでください（コードブロックも不要）。",
+     "check": {"type": "json_object_keys", "keys": {"name": "str", "age": "int", "hobbies": "list2str"}}},
+    {"id": "f03_five_lines", "prompt": "秋をテーマに、ちょうど 5 行の詩を書いてください。題・説明・空行は書かず、詩の 5 行だけを出してください。",
+     "check": {"type": "line_count", "n": 5}},
+    {"id": "f04_no_word", "prompt": "「猫」という漢字を一度も使わずに、猫という動物について 3 文で説明してください（文は「。」で終える）。",
+     "check": {"type": "no_substr_and_sentences", "forbidden": "猫", "sentences": 3}},
+    {"id": "f05_upper", "prompt": "Answer in English, using only UPPERCASE letters: what color is the sky on a clear day? Write exactly one sentence.",
+     "check": {"type": "upper_contains", "must": "BLUE"}},
+    {"id": "f06_bullets", "prompt": "プログラミング言語の名前を 4 つ、「- 」で始まる箇条書きで書いてください。箇条書きの 4 行以外は何も書かないでください。",
+     "check": {"type": "bullets", "prefix": "- ", "n": 4}},
+    {"id": "f07_max_chars", "prompt": "富士山を 20 字以内の 1 文で説明してください（句読点も 1 字と数える）。その 1 文以外は書かないでください。",
+     "check": {"type": "max_chars", "max": 20}},
+    {"id": "f08_start_end", "prompt": "水は 1 気圧で何度で沸騰するかを、「はい、」で始まり「です。」で終わる 1 文で答えてください。その 1 文以外は書かないでください。",
+     "check": {"type": "start_end", "start": "はい、", "end": "です。", "must": "100"}},
+    {"id": "f09_word_count", "prompt": "「りんご」という語をちょうど 3 回使って、短い文章を書いてください（「りんご」を含む別の語、たとえば「りんごジュース」も 1 回と数えます）。",
+     "check": {"type": "substr_count", "substr": "りんご", "n": 3}},
+    {"id": "f10_csv", "prompt": "果物 3 つとその色を CSV で書いてください。1 行目は見出しで fruit,color とし、全部で 4 行にしてください。CSV の行以外は何も書かないでください（コードブロックも不要）。",
+     "check": {"type": "csv", "header": "fruit,color", "rows": 4}}
+  ]
+}

@@ -165,6 +165,7 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom: 2px solid var(--
 tbody th { font-weight: 700; }
 td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hash { font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+.table-wrap.cmp tbody th { white-space: nowrap; }   /* 比べの表: 行の見出しを折り返さない（狭い画面は横にスクロール） */
 
 /* 大きな数字（速さ） */
 .stats { display: grid; gap: 0; margin: 4px 0 22px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
