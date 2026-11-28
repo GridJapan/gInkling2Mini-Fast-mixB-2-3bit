@@ -27,7 +27,6 @@
     <p class="title">Inkling 2 Mini <span class="thin">Unbound</span></p>
     <p class="title-sub">Fast mixB, 2–3 bit, 256K context on a 12 GB GPU</p>
     <nav class="nav" aria-label="ページの中の移動">
-      <a href="#warning">注意</a>
       <a href="#safety">安全の確かめ</a>
       <a href="#speed">速さ</a>
       <a href="#compare-speed">AD-IQ2_M との比べ</a>
@@ -47,13 +46,6 @@
       <p class="deck">検閲を外した派生 Inkling 2 Mini Unbound を、mixB という配合で量子化しました。RTX 4070 SUPER 12GB で、文脈 256K のまま生成が約 43〜45 tok/s でした。</p>
     </div>
 
-    <aside id="warning" class="warning" aria-labelledby="warning-title">
-      <span class="warning-label">注意</span>
-      <h2 id="warning-title">このモデルは、検閲を外した（uncensored）派生モデルです</h2>
-      <p>違法・有害な依頼も断らないことを確かめています。使う人と使い道は、使う側の責任で管理してください。</p>
-      <p>公開・共有するときは、このことを必ず伝えてください。</p>
-      <p class="en" lang="en">This is an uncensored derivative. It does not refuse illegal or harmful requests. You are responsible for how it is used.</p>
-    </aside>
 
     <div class="lead-body">
       <p class="summary-en" lang="en"><b>English summary.</b> Run <b>Inkling 2 Mini Unbound</b> (an uncensored derivative) on a <b>12 GB NVIDIA GPU on Windows</b> at about 45 tok/s with a 256K context, using the <b>mixB</b> quantization (MoE experts at 2–3 bit) and the <a href="https://github.com/hridaya423/llama.cpp/tree/inkling-fast">inkling-fast</a> build of llama.cpp. <code>setup.ps1</code> downloads the model and a prebuilt engine (RTX 40 series) and installs a small manager window with an OpenAI-compatible API on <code>http://127.0.0.1:8232/v1</code>. The rest of this page is in Japanese.</p>
@@ -113,7 +105,7 @@
         </ul>
       </div>
       <div class="box alert">
-        <h3>使う人にお願いすること</h3>
+        <h3>使う人にお願いしたいこと</h3>
         <ul class="list">
           <li>名前の似た偽物（例 <code>Mir2k/Inkling-2-Mini-Uncensored-GGUF</code>。Hugging Face が無効化済み）に注意してください</li>
           <li><a href="https://huggingface.co/gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF">gj-tobisako の Hugging Face</a> 以外（名前の似た別のアカウント・Ollama などへの写し）から落とさないでください</li>
@@ -273,6 +265,7 @@
 
     <div class="cta">
       <a class="btn primary" href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit/tree/main/benchmarks">生データ・問題・道具（benchmarks/）</a>
+      <a class="btn" href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit/blob/main/benchmarks/QUESTIONS.md">全 91 問の質問と合否の一覧</a>
       <a class="btn" href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit#ad-iq2_m-との比べ">README の比べ</a>
     </div>
   </section>
@@ -342,6 +335,7 @@ curl.exe http://127.0.0.1:8232/v1/chat/completions -H "Content-Type: application
   <div class="wrap">
     <p>Inkling 2 Mini Unbound mixB ／ <a href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit">GitHub</a> ・ <a href="https://huggingface.co/gj-tobisako/Inkling-2-Mini-Unbound-Fast-mixB-2-3bit-GGUF">Hugging Face</a><br>
     コード MIT ・ モデル Apache-2.0。検閲を外したモデルです。使い道は使う側の責任で管理してください。</p>
+    <p class="fine-print" id="warning">注意：このモデルは、検閲を外した（uncensored）派生モデルです。違法・有害な依頼も断らないことを確かめています。使う人と使い道は、使う側の責任で管理してください。公開・共有するときは、このことを必ず伝えてください。<br><span lang="en">This is an uncensored derivative. It does not refuse illegal or harmful requests. You are responsible for how it is used.</span></p>
   </div>
 </footer>
 </body>

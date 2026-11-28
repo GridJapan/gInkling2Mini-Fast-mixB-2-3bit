@@ -79,9 +79,9 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outli
 /* ── 巻頭の記事 ───────────────── */
 .lead { display: grid; gap: 28px; padding: 34px 0 10px; }
 .lead-head { grid-area: head; } .warning { grid-area: warn; } .lead-body { grid-area: body; }
-.lead { grid-template-areas: "head" "warn" "body"; }
+.lead { grid-template-areas: "head" "body"; }
 @media (min-width: 960px) {
-  .lead { grid-template-columns: 1.45fr 1fr; grid-template-areas: "head warn" "body warn"; column-gap: 48px; row-gap: 0; }
+  .lead { grid-template-columns: 1fr; grid-template-areas: "head" "body"; row-gap: 0; }
 }
 
 .kicker {
@@ -233,3 +233,7 @@ footer {
   font-family: var(--sans); font-size: 13px; color: var(--ink-2); line-height: 1.8;
 }
 footer a { color: var(--ink-2); }
+
+/* 注意はページの最後に小さく（利用者の指示・2026-11-29） */
+.fine-print { font-size: 11px; line-height: 1.6; color: var(--ink-2); margin: 14px 0 0; opacity: .85; }
+.fine-print span { font-style: italic; }

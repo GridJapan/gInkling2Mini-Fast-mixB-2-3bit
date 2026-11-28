@@ -23,7 +23,7 @@ benchmarks\
 │  │  ├─ quality_hard_ad.json・quality_hard_mixb.json  code_hard・math_hard の 20 問
 │  │  ├─ loop_opencode_t1_ad.json・…_mixb.json         長い創作でのループ（3 回ずつ）
 │  │  └─ perplexity_ad_mixb.json                       perplexity（日本語・英語）
-│  ├─ quality_suite\         … 質の問題（自作。JSON 6 つと画像 6 枚）
+│  ├─ quality_suite\         … 質の問題（自作。JSON 6 つと画像 6 枚。全 91 問の一覧は QUESTIONS.md）
 │  └─ ad_only\               … 参考: AD-IQ2_M だけの記録（2026-11-27 の 32K・5 回、2026-11-28 の 256K の形の比べ）
 └─ tools\
    ├─ openai_compat_bench.py … 速さを測る（OpenAI 互換 API に投げる）
