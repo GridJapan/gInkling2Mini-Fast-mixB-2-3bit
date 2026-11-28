@@ -31,6 +31,7 @@
       <a href="#speed">速さ</a>
       <a href="#compare-speed">AD-IQ2_M との比べ</a>
       <a href="#install">インストール</a>
+      <a href="#opencode">OpenCode</a>
       <a href="#api">API</a>
       <a href="#license">元にしたもの・ライセンス</a>
     </nav>
@@ -292,6 +293,29 @@ cd gInkling2Mini-Fast-mixB-2-3bit</code></pre>
     <div class="cta">
       <a class="btn primary" href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit#かんたんインストール">詳しい手順（README）</a>
       <a class="btn" href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit#よくあるつまずき">よくあるつまずき</a>
+    </div>
+  </section>
+
+  <section id="opencode" class="section" aria-labelledby="opencode-title">
+    <div class="section-head">
+      <h2 id="opencode-title">OpenCode で確かめた</h2>
+    </div>
+    <p class="intro">OpenCode 2.4.2（Desktop と CLI）の設定に mixB の API の口（<code>http://127.0.0.1:8232/v1</code>）を足すだけで、コーディングエージェントとして使えました。文脈は 256K のまま、会話が 128K を超えたら次の依頼の前に自動で圧縮します。設定例は <a href="https://github.com/GridJapan/gInkling2Mini-Fast-mixB-2-3bit#opencode-から使う">README</a> にあります。</p>
+    <figure>
+      <img src="images/opencode-mixb-primes.png" width="1638" height="1032" alt="OpenCode Desktop の画面。モデル Inkling 2 Mini Fast mixB に、素数の関数とテストを書いて実行するよう頼み、Shell 4 回と書き込みを使って 56 秒で『テストが通過しました』と答えたところ" loading="lazy">
+      <figcaption><b>OpenCode Desktop</b>　mixB に「素数の関数とテストを書いて実行し、結果を一行で報告して」と頼んだところ。Shell 4 回・書き込み 1 回を使い、56 秒で完了。できたファイルを手で実行しても OK でした（2026-11-29）。</figcaption>
+    </figure>
+    <div class="table-wrap">
+    <table>
+      <caption>OpenCode で確かめたこと</caption>
+      <thead><tr><th scope="col">確かめたこと</th><th scope="col">結果</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ファイルを作ってテストを実行させる</th><td>fizzbuzz は 35 秒、素数は 56 秒で完了。どちらも手で実行して OK</td></tr>
+        <tr><th scope="row">文脈 256K</th><td>llama-server の n_ctx 262,144 と OpenCode の上限が一致</td></tr>
+        <tr><th scope="row">128K での自動圧縮</th><td>約 14.4 万トークンになる依頼の前に自動で圧縮（145,279 トークンを読んで要約 1,116）。圧縮のあとも、最初に伝えた合言葉を正しく答え、会話を続けられた</td></tr>
+        <tr><th scope="row">最初の 1 回</th><td>OpenCode の決まった指示（約 1 万 1 千トークン）を読むのに約 18〜33 秒。2 回目からはキャッシュが効く</td></tr>
+      </tbody>
+    </table>
     </div>
   </section>
 
