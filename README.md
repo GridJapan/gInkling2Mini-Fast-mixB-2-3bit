@@ -15,6 +15,7 @@
 
 ## 目次
 
+- [安全の確かめ（SHA256・ウイルス入りの偽物に注意）](#安全の確かめsha256ウイルス入りの偽物に注意)
 - [できること](#できること)
 - [必要なもの](#必要なもの)
 - [かんたんインストール](#かんたんインストール)
@@ -28,6 +29,20 @@
 - [自分で量子化する場合](#自分で量子化する場合)
 - [Hugging Face に上げる場合](#hugging-face-に上げる場合)
 - [謝辞](#謝辞)
+
+## 安全の確かめ（SHA256・ウイルス入りの偽物に注意）
+
+2026-11-27、「無検閲の Inkling 2 Mini」を名乗るマルウェア入りの GGUF（例 `Mir2k/Inkling-2-Mini-Uncensored-GGUF`。Hugging Face が無効化済み）が報告されました（[Malspark の記事](https://malspark.com/blog/malicious-gguf-models-hugging-face/)）。手口は、GGUF の**末尾（モデルの重みが終わった後ろ）に Windows の RAT を隠し**、**チャットのテンプレート**を書き換えて、モデルに PowerShell のコマンドを出させるものです。**このリポジトリ・この Hugging Face のモデルは、それとは関係ありません。**
+
+| ファイル | 大きさ（バイト） | SHA256 |
+|---|---|---|
+| `Inkling-2-Mini-Unbound-mixB.gguf` | 11,043,480,544 | `7fe0a9f1a5d2a8ec2dee3ac8fdbfadd2dcccadb7e45901620d4a1eec99916ea8` |
+| `mmproj-Inkling-2-Mini-BF16.gguf` | 641,805,984 | `e914997fe07fb2066bfdce855ec7275c15bc2b624e5423149f1027839593d9cb` |
+
+- `setup.ps1` は、落としたあとに大きさと SHA256 を Hugging Face の値と照らして確かめます。手で落としたときは `Get-FileHash <ファイル> -Algorithm SHA256` で上の表と照らしてください
+- 上げる前に確かめたこと: 最後のテンソルの終わり＝ファイルの大きさ（**末尾の余り 0 バイト**）、テンソルの後ろに実行ファイルの印（`MZ`）が無い、チャットのテンプレートに `powershell`・`pwsh`・`iex`・`cmd.exe`・`Start-Process`・ダウンロードの命令が無い。元にした `bartowski/nokeepai_Inkling-2-Mini-Unbound-GGUF`（BF16）と `ggml-org/Inkling-2-Mini-GGUF`（imatrix・mmproj）も同じ方法で確かめた
+- **ここ以外（名前の似た別のアカウント・Ollama などへの写し）から落とさないでください**
+- **モデルが出したコマンドは、決して実行しないでください**
 
 ## できること
 

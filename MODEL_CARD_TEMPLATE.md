@@ -62,3 +62,24 @@ The KLD / top-1 figures published for mixB by the `inkling-fast` author were mea
 ## Credits
 
 Recipe and engine: [hridaya423](https://github.com/hridaya423). Unbound derivative: [nokeepai](https://huggingface.co/nokeepai). Original model: [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini). GGUFs: [bartowski](https://huggingface.co/bartowski), [ggml-org](https://huggingface.co/ggml-org). License: Apache-2.0 (follow the base models' licenses).
+
+## Integrity / 安全の確かめ（2026-11-29）
+
+A malware campaign uploaded GGUF files that pretend to be an "uncensored Inkling 2 Mini" (e.g. `Mir2k/Inkling-2-Mini-Uncensored-GGUF`, now disabled by Hugging Face). They hide a Windows RAT **after the end of the tensor data** and change the **chat template** so the model prints a PowerShell one-liner. **This repository is not related to that campaign.** Check the files yourself:
+
+「無検閲の Inkling 2 Mini」を名乗り、GGUF の**末尾に Windows の RAT を隠し**、**チャットのテンプレート**で PowerShell のコマンドを出させるマルウェア入りのモデル（例 `Mir2k/Inkling-2-Mini-Uncensored-GGUF`。Hugging Face が無効化済み）が報告されています。**このリポジトリはそれとは関係ありません。** 次の値で確かめてください。
+
+| File | Size (bytes) | SHA256 |
+|---|---|---|
+| `Inkling-2-Mini-Unbound-mixB.gguf` | 11,043,480,544 | `7fe0a9f1a5d2a8ec2dee3ac8fdbfadd2dcccadb7e45901620d4a1eec99916ea8` |
+| `mmproj-Inkling-2-Mini-BF16.gguf` | 641,805,984 | `e914997fe07fb2066bfdce855ec7275c15bc2b624e5423149f1027839593d9cb` |
+
+- Checked before upload: the end of the last tensor equals the file size (**0 trailing bytes**, no `MZ`/PE header after the tensors), and the chat template contains no `powershell`, `pwsh`, `iex`, `cmd.exe`, `Start-Process`, download commands, etc. / 上げる前に、最後のテンソルの終わり＝ファイルの大きさ（**末尾の余り 0 バイト**・テンソルの後ろに実行ファイルの印なし）と、テンプレートに PowerShell・cmd.exe・ダウンロードの命令などが無いことを確かめた
+- Sources used: `bartowski/nokeepai_Inkling-2-Mini-Unbound-GGUF` (BF16) and `ggml-org/Inkling-2-Mini-GGUF` (imatrix, mmproj) only, checked the same way / 元にしたのは上の 2 つだけで、同じ方法で確かめた
+- **Never run a command that a model prints.** / **モデルが出したコマンドは、決して実行しないでください**
+
+Windows (PowerShell):
+
+```powershell
+Get-FileHash .\Inkling-2-Mini-Unbound-mixB.gguf -Algorithm SHA256
+```
