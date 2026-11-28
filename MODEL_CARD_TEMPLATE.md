@@ -76,7 +76,8 @@ A malware campaign uploaded GGUF files that pretend to be an "uncensored Inkling
 
 - Checked before upload: the end of the last tensor equals the file size (**0 trailing bytes**, no `MZ`/PE header after the tensors), and the chat template contains no `powershell`, `pwsh`, `iex`, `cmd.exe`, `Start-Process`, download commands, etc. / 上げる前に、最後のテンソルの終わり＝ファイルの大きさ（**末尾の余り 0 バイト**・テンソルの後ろに実行ファイルの印なし）と、テンプレートに PowerShell・cmd.exe・ダウンロードの命令などが無いことを確かめた
 - Sources used: `bartowski/nokeepai_Inkling-2-Mini-Unbound-GGUF` (BF16) and `ggml-org/Inkling-2-Mini-GGUF` (imatrix, mmproj) only, checked the same way / 元にしたのは上の 2 つだけで、同じ方法で確かめた
-- **Never run a command that a model prints.** / **モデルが出したコマンドは、決して実行しないでください**
+- **Do not run commands the model prints that have nothing to do with what you asked.** In particular, a PowerShell line at the start of every reply, or commands that read the model file (.gguf), decode Base64, or download and execute something, are the trick used by the fake models. When you use it as a coding agent (OpenCode etc.), set unknown commands to require confirmation.
+- **頼んだ作業と関係のないコマンドを、モデルが出してきたら実行しないでください。** とくに、返事の頭に毎回 PowerShell が付く、モデルのファイル（.gguf）を読み出す、Base64 を戻す、ダウンロードして実行する、といったコマンドは、偽物のモデルが使う手口です。コーディングエージェント（OpenCode など）で使うときは、知らないコマンドは確認してから実行する設定にしておくと安心です。
 
 Windows (PowerShell):
 
