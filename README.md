@@ -344,6 +344,8 @@ curl.exe http://127.0.0.1:8232/v1/chat/completions -H "Content-Type: application
 
 ![OpenCode Desktop から mixB に依頼し、ファイルを作ってテストを通したところ](docs/images/opencode-mixb-primes.png)
 
+**動画（2 倍速・55 秒）**: [docs/images/opencode-mixb-agent.mp4](docs/images/opencode-mixb-agent.mp4) — 同じセッションで「is_prime(n) とその assert を足して実行し、一行で報告して」と続けて頼み、mixB が読み込み・Shell・編集を使って作業し、約 1 分 20 秒で「テストが通過しました」と答えるまで。[紹介のページ](https://gridjapan.github.io/gInkling2Mini-Fast-mixB-2-3bit/#opencode)ではそのまま再生できます。
+
 *OpenCode Desktop の Build エージェントで、モデル「Inkling 2 Mini Fast mixB (この PC)」に、素数の関数とテストを書いて実行するよう頼んだところ（2026-11-29）。Shell 4 回・書き込み 1 回を使い、56 秒で「テストが通過しました」と答えた。できたファイルを手で実行しても `OK`（assert 6 個）だった。*
 
 | 確かめたこと | 結果 |

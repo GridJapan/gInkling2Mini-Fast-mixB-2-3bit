@@ -242,3 +242,5 @@ footer a { color: var(--ink-2); }
 .hero-graph { margin: 28px 0 6px; }
 .hero-graph img { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; border: 1px solid var(--rule, #ccc); }
 .hero-graph figcaption { max-width: 900px; margin: 8px auto 0; }
+
+figure video { display: block; width: 100%; height: auto; border: 1px solid var(--rule, #ccc); background: #fff; }
