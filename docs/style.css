@@ -237,3 +237,8 @@ footer a { color: var(--ink-2); }
 /* 注意はページの最後に小さく（利用者の指示・2026-11-29） */
 .fine-print { font-size: 11px; line-height: 1.6; color: var(--ink-2); margin: 14px 0 0; opacity: .85; }
 .fine-print span { font-style: italic; }
+
+/* 先頭のグラフのアニメ（2026-11-29） */
+.hero-graph { margin: 28px 0 6px; }
+.hero-graph img { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; border: 1px solid var(--rule, #ccc); }
+.hero-graph figcaption { max-width: 900px; margin: 8px auto 0; }
