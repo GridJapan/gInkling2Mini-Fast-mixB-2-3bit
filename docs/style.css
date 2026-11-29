@@ -250,6 +250,7 @@ figure video { display: block; width: 100%; height: auto; border: 1px solid var(
 .hl { color: var(--hl); font-weight: 800; font-size: 1.08em; }
 .hl-num { font-size: 1.25em; letter-spacing: .01em; }
 .deck .hl { display: inline; line-height: 1.7; }
+.deck b { font-weight: 800; }
 .stat-hl .v { color: var(--hl); font-size: clamp(46px, 7.2vw, 68px); }
 .stat-hl .l { color: var(--hl); font-weight: 700; }
 
