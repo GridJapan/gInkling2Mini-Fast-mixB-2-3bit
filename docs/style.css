@@ -244,3 +244,11 @@ footer a { color: var(--ink-2); }
 .hero-graph figcaption { max-width: 900px; margin: 8px auto 0; }
 
 figure video { display: block; width: 100%; height: auto; border: 1px solid var(--rule, #ccc); background: #fff; }
+
+/* 強調（赤・太字・少し大きく）。6.4 倍などの要点に使う（2026-11-29） */
+:root { --hl: #c4141b; }
+.hl { color: var(--hl); font-weight: 800; font-size: 1.08em; }
+.hl-num { font-size: 1.25em; letter-spacing: .01em; }
+.deck .hl { display: inline; line-height: 1.7; }
+.stat-hl .v { color: var(--hl); font-size: 1.25em; }
+.stat-hl .l { color: var(--hl); font-weight: 700; }

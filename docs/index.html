@@ -49,7 +49,7 @@
     <div class="lead-head">
       <p class="kicker">ローカル LLM ・ Windows</p>
       <h1 id="headline" class="headline">12GB の GPU で、Inkling 2 Mini を<br>文脈 256K のまま動かす</h1>
-      <p class="deck">検閲を外した派生 Inkling 2 Mini Unbound を、mixB という配合で量子化しました。RTX 4070 SUPER 12GB で、文脈 256K のまま生成が約 43〜45 tok/s でした。<b>同じ PC の AD-IQ2_M（公式 llama.cpp）と比べて、約 10 万トークンの長い入力を読む速さが 6.4 倍になり、答え始めるまでが 557 秒から 87 秒に縮みました。</b></p>
+      <p class="deck">検閲を外した派生 Inkling 2 Mini Unbound を、mixB という配合で量子化しました。RTX 4070 SUPER 12GB で、文脈 256K のまま生成が約 43〜45 tok/s でした。<strong class="hl">同じ PC の AD-IQ2_M（公式 llama.cpp）と比べて、約 10 万トークンの長い入力を読む速さが <span class="hl-num">6.4 倍</span>になり、答え始めるまでが <span class="hl-num">557 秒から 87 秒</span>に縮みました。</strong></p>
     </div>
 
 
@@ -160,10 +160,10 @@
     <p class="intro">同じ PC（Windows 11・RTX 4070 SUPER 12GB・i7-14700F・RAM 32GB）で、2026-11-28 に、Inkling 2 Mini AD-IQ2_M（AtomicChat の GGUF・公式 llama.cpp b12680）と、この Fast mixB（inkling-fast）を比べました。temperature 0・seed 1・各 3 回の平均です。</p>
 
     <div class="stats">
-      <div class="stat"><div class="v">6.4<small>倍</small></div><div class="l">長い入力を読む速さ（文脈 256K・約 10 万トークン）<br>178 → 1,138 tok/s</div></div>
+      <div class="stat stat-hl"><div class="v">6.4<small>倍</small></div><div class="l">長い入力を読む速さ（文脈 256K・約 10 万トークン）<br>178 → 1,138 tok/s</div></div>
       <div class="stat"><div class="v">5.7<small>倍</small></div><div class="l">入力処理の速さ（文脈 64K・約 6 万トークン）<br>271 → 1,531 tok/s</div></div>
       <div class="stat"><div class="v">39<small>秒</small></div><div class="l">6 万トークンを読んで最初のトークンまで（64K）<br>AD-IQ2_M は 219 秒</div></div>
-      <div class="stat"><div class="v">87<small>秒</small></div><div class="l">10 万トークンを読んで最初のトークンまで（256K）<br>AD-IQ2_M は 557 秒（6.4 倍速く答え始める）</div></div>
+      <div class="stat"><div class="v">87<small>秒</small></div><div class="l">10 万トークンを読んで最初のトークンまで（256K）<br>AD-IQ2_M は 557 秒（<strong class="hl">6.4 倍速く答え始める</strong>）</div></div>
     </div>
 
     <div class="table-wrap cmp">
@@ -253,7 +253,7 @@
       <div class="box">
         <h3>どちらが何に向くか</h3>
         <ul class="list">
-          <li><b>長い入力を読ませる使い方</b>（OpenCode などのエージェント・長い文書の要約・RAG）は <b>Fast mixB</b>。入力処理が 64K で 3.6〜5.7 倍、256K で 4.4〜5.4 倍速く、上限で切れた問も少なかった（約 10 万トークンでは 6.4 倍）</li>
+          <li><b>長い入力を読ませる使い方</b>（OpenCode などのエージェント・長い文書の要約・RAG）は <b>Fast mixB</b>。入力処理が 64K で 3.6〜5.7 倍、256K で 4.4〜5.4 倍速く、上限で切れた問も少なかった（<strong class="hl">約 10 万トークンでは 6.4 倍</strong>）</li>
           <li><b>短い会話・知識・算数・形式・画像</b>だけなら差は小さい。どちらもほぼ満点で、生成の速さも近い</li>
           <li><b>VRAM・RAM に余裕が欲しいとき</b>は <b>AD-IQ2_M</b>。64K なら VRAM 9.9GB で、配布物だけで入れられる。mixB は 12GB をほぼ使い切る</li>
           <li><b>長い創作を一度に書かせる</b>のは、どちらも向かない。短く区切って頼む</li>
