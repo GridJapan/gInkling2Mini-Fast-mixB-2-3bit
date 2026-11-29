@@ -252,3 +252,6 @@ figure video { display: block; width: 100%; height: auto; border: 1px solid var(
 .deck .hl { display: inline; line-height: 1.7; }
 .stat-hl .v { color: var(--hl); font-size: clamp(46px, 7.2vw, 68px); }
 .stat-hl .l { color: var(--hl); font-weight: 700; }
+
+/* 大きな数字が 4 つの段は、広い画面で 4 つを 1 列に */
+@media (min-width: 960px) { .stats:has(> .stat-hl) { grid-template-columns: repeat(4, 1fr); } }
